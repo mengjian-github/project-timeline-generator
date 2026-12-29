@@ -1,0 +1,91 @@
+{
+  "title": "Project Timeline Generator Contact",
+  "description": "Write to the owner of Project Timeline Generator about a wrong result, a missing feature or a privacy question, and what to include so it can be answered.",
+  "h1": "Contact",
+  "heroText": "Write to the owner of Project Timeline Generator through the form on this page. It reaches the one person who runs the site, and the more exact your details, the sooner the problem can be found.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Pick the subject that fits and put it in the first line of your message.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "A date, a dependency shift or a chart that does not match what you entered."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Something the tool does not do that your work needs."
+        },
+        {
+          "title": "A privacy question",
+          "body": "Anything on the [privacy policy](/privacy/) or the [cookie policy](/cookies/) that does not match what you see."
+        },
+        {
+          "title": "Anything else",
+          "body": "A broken page, a file that will not open, or a question about the [terms of use](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A wrong result is found quickly when the message carries the input, the answer the tool gave and the answer you expected.",
+      "steps": [
+        {
+          "title": "The input",
+          "body": "The task rows that matter, with their start and end dates as you typed them."
+        },
+        {
+          "title": "The result",
+          "body": "The number of days, the shift or the file the tool gave back."
+        },
+        {
+          "title": "The expected result",
+          "body": "The answer you expected, in the same terms as the result."
+        },
+        {
+          "title": "Your setup",
+          "body": "The browser you used and, if it matters, the width of the screen."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "This site runs one free browser tool and nothing else.",
+      "items": [
+        {
+          "title": "No accounts or billing",
+          "body": "There is no sign-in and nothing to buy, so there is no account, invoice or refund to look into."
+        },
+        {
+          "title": "No recovery of a closed chart",
+          "body": "The tool keeps your timeline in the open page only, so a chart lost by closing the tab cannot be restored here."
+        },
+        {
+          "title": "No project advice",
+          "body": "The owner cannot plan your project, review your schedule or take on paid work through this form."
+        }
+      ]
+    },
+    {
+      "id": "who-answers",
+      "title": "Who answers",
+      "body": "Messages reach the owner of the site, one person, who reads them and replies when the work allows. If your question is about how the tool works rather than about the site, the [timeline tool](/) and the help on its page may answer it faster."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Project Timeline Generator Contact",
+    "url": "https://projecttimelinegenerator.com/contact/"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Project Timeline Generator",
+  "short_name": "Project Timeline Generat",
+  "description": "Build a project timeline or Gantt chart free in your browser — tasks, owners, milestones, dependencies — then export a clean PNG, PDF or CSV. No sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#edf2f8",
+  "theme_color": "#edf2f8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

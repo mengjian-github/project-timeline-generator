@@ -1,0 +1,75 @@
+{
+  "title": "Project Timeline Generator Terms of Use",
+  "description": "The terms for using Project Timeline Generator: free to use, your timeline is yours, and what the tool does not promise.",
+  "h1": "Terms of Use",
+  "heroText": "Project Timeline Generator is free to use, with no account and no payment. These terms say what you may do with it, what it does not promise, and who is responsible for the plan you build.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-the-tool",
+      "title": "What you may do",
+      "body": "You may use the tool for personal, study or commercial work, and you may share or publish what you make with it. No fee, registration or sign-in stands between you and the chart.",
+      "items": [
+        {
+          "title": "Your timeline is yours",
+          "body": "The task rows, owners, dates, dependencies and notes you enter remain yours, and so do the files you export from them."
+        },
+        {
+          "title": "No reselling the tool",
+          "body": "You may not sell access to this site or present the tool as your own product."
+        }
+      ]
+    },
+    {
+      "id": "date-and-dependency-behaviour",
+      "title": "How the dates behave",
+      "body": "Dates are calendar days counted inclusively in local dates, so a task from 28 February to 1 March 2028 lasts three days. A task that ends before it starts is blocked, and a dependency loop is refused.",
+      "items": [
+        {
+          "title": "Local dates",
+          "body": "A day is the day on your own calendar and clock, which is why the chart agrees with the dates you typed."
+        },
+        {
+          "title": "Shift preview",
+          "body": "When a change would move the tasks that depend on it, you see the move before you accept it."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-promise",
+      "title": "What the tool does not promise",
+      "body": "The chart is a planning aid. It does not replace a contract, a schedule your client has approved or a professional opinion on your project.",
+      "items": [
+        {
+          "title": "No warranty",
+          "body": "The site is provided as it is; it does not promise that the tool is free of errors or fit for a particular purpose."
+        },
+        {
+          "title": "Your responsibility",
+          "body": "Check the dates, owners and progress on the exported chart before you present it."
+        },
+        {
+          "title": "Independent site",
+          "body": "Project Timeline Generator is an independent site and is not affiliated with, sponsored or endorsed by any other timeline or project software named on its pages."
+        }
+      ]
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes to these terms",
+      "body": "If these terms change, the revised version is published on this page. Questions about them can be sent through the [contact form](/contact/), and the [privacy policy](/privacy/) says what the site does and does not keep."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Project Timeline Generator Terms of Use",
+    "url": "https://projecttimelinegenerator.com/terms/"
+  }
+}

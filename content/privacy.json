@@ -1,0 +1,75 @@
+{
+  "title": "Project Timeline Generator Privacy Policy",
+  "description": "How Project Timeline Generator handles your timeline: it runs in your browser, task rows are not uploaded, and no account is required.",
+  "h1": "Privacy Policy",
+  "heroText": "Project Timeline Generator runs entirely in your browser. The tasks, owners, dates, task progress and milestones you type stay on your device, and the site keeps no copy of them.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-stays-on-your-device",
+      "title": "What stays on your device",
+      "body": "Nothing you type into the timeline is sent to this site. The roadmap example you open, the progress you set and the milestone dates you choose are held by the page while it is open, and they are gone when you close or reset it.",
+      "items": [
+        {
+          "title": "Your timeline rows",
+          "body": "Task names, owners, start and end dates, progress, milestones and dependencies exist only in the page you are editing."
+        },
+        {
+          "title": "Your files",
+          "body": "A PNG chart, a printed PDF and a CSV export are produced on your device and saved wherever your browser saves downloads."
+        },
+        {
+          "title": "No account",
+          "body": "There is no sign-up, no email address collected by the tool and no profile to delete."
+        }
+      ]
+    },
+    {
+      "id": "what-the-site-does-see",
+      "title": "What the site does see",
+      "body": "Loading a page is an ordinary web request. The site's hosting provider may record standard request details such as the page address, the time and the browser's user agent, as most web hosts do.",
+      "items": [
+        {
+          "title": "Page requests",
+          "body": "Which pages are opened, when, and from which browser, as a web server normally records."
+        },
+        {
+          "title": "Messages you send",
+          "body": "What you write in the contact form reaches the site's owner and is kept so the message can be answered."
+        }
+      ]
+    },
+    {
+      "id": "privacy-questions",
+      "title": "Questions about your data",
+      "body": "If this page does not match what you see, write through the [contact form](/contact/) and say which page you were on and what your browser showed. A question about a message you already sent can be raised the same way; nothing else about you is held here, so there is nothing else to delete.",
+      "items": [
+        {
+          "title": "What to name",
+          "body": "The page, the browser and the behaviour you saw, in your own words."
+        },
+        {
+          "title": "Related pages",
+          "body": "The [terms of use](/terms/) cover what you may do with the tool and its exports."
+        }
+      ]
+    },
+    {
+      "id": "policy-changes",
+      "title": "When this policy changes",
+      "body": "The policy on this page describes the site as it runs today. If the tool ever starts keeping something new, this page is rewritten before that happens."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Project Timeline Generator Privacy Policy",
+    "url": "https://projecttimelinegenerator.com/privacy/"
+  }
+}

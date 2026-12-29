@@ -1,0 +1,60 @@
+{
+  "title": "Project Timeline Generator Cookie Policy",
+  "description": "Project Timeline Generator sets no advertising or tracking cookies; the tool runs in your browser and needs no sign-in.",
+  "h1": "Cookie Policy",
+  "heroText": "Project Timeline Generator does not use advertising cookies, analytics cookies or cross-site trackers, and it does not use a cookie to identify you. The tool runs in your browser without a sign-in.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-this-site-uses",
+      "title": "Cookies this site uses",
+      "body": "The pages of this site set no cookie that identifies you and none that follows you to other sites. The today line and the day, week and month zoom are worked out inside the page, so nothing about your chart needs to be stored.",
+      "items": [
+        {
+          "title": "No advertising cookies",
+          "body": "No ad network is loaded on these pages, so no cookie from one is set."
+        },
+        {
+          "title": "No analytics cookies",
+          "body": "The site does not count visits with a cookie-based analytics tool."
+        },
+        {
+          "title": "If one is ever added",
+          "body": "A cookie needed for a new feature would be named on this page, with what it is for."
+        }
+      ]
+    },
+    {
+      "id": "what-your-browser-keeps",
+      "title": "What your browser keeps",
+      "body": "Your browser may keep a copy of the pages and images it has loaded, and it saves the files you download. Clearing your browser's data for this site removes that.",
+      "items": [
+        {
+          "title": "Downloads",
+          "body": "A PNG chart, a printed PDF and a CSV export are written to your own download folder."
+        },
+        {
+          "title": "Cache",
+          "body": "A page you have opened before may be served from your browser's cache the next time."
+        }
+      ]
+    },
+    {
+      "id": "cookie-questions",
+      "title": "Questions about cookies",
+      "body": "If a page here sets a cookie you did not expect, write through the [contact form](/contact/) and name the page, the browser and what your browser's cookie list showed. The [privacy policy](/privacy/) covers the rest of what the site does and does not keep."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Project Timeline Generator Cookie Policy",
+    "url": "https://projecttimelinegenerator.com/cookies/"
+  }
+}
