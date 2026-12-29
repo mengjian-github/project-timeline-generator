@@ -38,6 +38,11 @@ enabled = true
 [env.preview.version_metadata]
 binding = "CF_VERSION_METADATA"
 
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ptg-9b2802b9-preview"
+database_id = "45041955-ca6d-476c-ae69-033d0cbba3af"
+
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9b2802b9-e2d-project-timelin.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
@@ -57,6 +62,11 @@ enabled = true
 
 [env.production.version_metadata]
 binding = "CF_VERSION_METADATA"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ptg-9b2802b9-prod"
+database_id = "39eb73f3-2bb0-4f7a-a8ce-027d311752b1"
 
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9b2802b9-e2d-project-timelin.shipsite-preview.dev"

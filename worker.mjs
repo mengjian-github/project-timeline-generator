@@ -196,8 +196,113 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+function contactJson(obj, status = 200, headers = {}) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers },
+  });
+}
+
+const contactBuckets = new Map();
+
+function checkContactRate(request) {
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const key = visit ? `v:${visit}` : `ip:${ip}`;
+  const now = Date.now();
+  const windowMs = 60_000;
+  const limit = 6;
+  const list = (contactBuckets.get(key) || []).filter((t) => now - t < windowMs);
+  if (list.length >= limit) {
+    contactBuckets.set(key, list);
+    return false;
+  }
+  list.push(now);
+  contactBuckets.set(key, list);
+  if (contactBuckets.size > 5000) contactBuckets.clear();
+  return true;
+}
+
+async function handleContactPost(request, env) {
+  if (!env.DB) return contactJson({ ok: false, error: "storage_unavailable" }, 503);
+  const raw = await request.text();
+  if (raw.length > 32768) return contactJson({ ok: false, error: "payload_too_large" }, 413);
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return contactJson({ ok: false, error: "invalid_json" }, 400);
+  }
+  if (!body || typeof body !== "object") return contactJson({ ok: false, error: "invalid_body" }, 400);
+  const name = String(body.name ?? "").trim().slice(0, 120);
+  const email = String(body.email ?? "").trim().slice(0, 254);
+  const message = String(body.message ?? "").trim().slice(0, 5000);
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return contactJson({ ok: false, error: "invalid_email" }, 400);
+  }
+  if (!message) return contactJson({ ok: false, error: "message_required" }, 400);
+  if (!checkContactRate(request)) {
+    return contactJson({ ok: false, error: "rate_limited" }, 429);
+  }
+  let pagePath = String(body.path ?? "/contact/").trim();
+  if (!pagePath.startsWith("/") || pagePath.length > 200) pagePath = "/contact/";
+  const idBytes = new Uint8Array(8);
+  crypto.getRandomValues(idBytes);
+  const hex = Array.from(idBytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  const id = `msg_${hex}`;
+  const createdAt = new Date().toISOString();
+  const payload = JSON.stringify({ name, email, message });
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)",
+    ).bind(id, pagePath, payload, createdAt).run();
+  } catch {
+    return contactJson({ ok: false, error: "storage_failed" }, 500);
+  }
+  return contactJson({ ok: true, id });
+}
+
+async function handleEventsPost(request, env) {
+  try {
+    const raw = await request.text();
+    if (!raw || raw.length > 65536) return new Response(null, { status: 204 });
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed?.events) ? parsed.events : [parsed];
+    if (env.DB) {
+      const now = new Date().toISOString();
+      for (const item of list.slice(0, 50)) {
+        if (!item || typeof item.name !== "string" || !item.name) continue;
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        const id = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        const path = typeof item.path === "string" ? item.path.slice(0, 200) : null;
+        const sid = typeof item.sid === "string" && item.sid ? item.sid.slice(0, 64) : null;
+        const props = JSON.stringify(item.props && typeof item.props === "object" ? item.props : {});
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        ).bind(id, item.name.slice(0, 80), path, props, sid, now).run();
+      }
+    }
+  } catch {
+    // Analytics never blocks a visitor or fails a page.
+  }
+  return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+}
+
 export default {
   async fetch(request, env, ctx) {
+    const apiUrl = new URL(request.url);
+    if (apiUrl.pathname === "/api/_site/contact") {
+      if (request.method === "POST") return handleContactPost(request, env);
+      if (request.method === "GET" || request.method === "HEAD") {
+        return Response.redirect(new URL("/contact/", request.url).toString(), 302);
+      }
+      return contactJson({ ok: false, error: "method_not_allowed" }, 405);
+    }
+    if (apiUrl.pathname === "/api/_site/events") {
+      if (request.method === "POST") return handleEventsPost(request, env);
+      return contactJson({ ok: false, error: "method_not_allowed" }, 405);
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
