@@ -73,6 +73,8 @@ try {
   // Add a custom task with an owner, progress, dependency
   await page.fill("#pt-task", "Verify release audit");
   await page.fill("#pt-owner", "QA");
+  await page.fill("#pt-start", "2027-04-01");
+  await page.fill("#pt-end", "2027-04-05");
   await page.fill("#pt-progress", "40");
   await page.locator(".pt-gantt-form button[type=submit]").click();
   await page.waitForTimeout(200);
@@ -205,6 +207,8 @@ try {
   await fresh.goto(base + "/", { waitUntil: "networkidle" });
   await fresh.close();
   await context.close();
+} catch (err) {
+  report.overflow.push("script exception: " + String(err && err.message ? err.message : err).slice(0, 300));
 } finally {
   await browser.close();
 }

@@ -477,9 +477,10 @@ a:hover { color: var(--pt-accent-hover); }
   color: var(--pt-text);
 }
 main > .pt-section, main > .pt-hero, main > .pt-short-answer-wrap { grid-column: full; }
-.pt-section { padding: 52px 0; }
-.pt-section-inner { max-width: var(--pt-max); margin: 0 auto; padding: 0 24px; }
-.pt-section-alt .pt-section-inner { background: var(--pt-surface); border-radius: 14px; padding: 32px 24px; max-width: var(--pt-max); }
+.pt-section { padding: 52px 0; margin: 0 auto; width: calc(100% - 48px); max-width: calc(var(--pt-max) - 48px); }
+main > .pt-section { grid-column: full; }
+.pt-section-inner { max-width: none; margin: 0 auto; padding: 0; }
+.pt-section-alt .pt-section-inner { background: var(--pt-surface); border-radius: 14px; padding: 32px 24px; }
 .pt-field input, .pt-field select { min-width: 0; max-width: 100%; }
 .pt-split { display: grid; grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
 .pt-section-head h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; margin: 0 0 22px; letter-spacing: -0.01em; }
