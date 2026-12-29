@@ -45,6 +45,19 @@
       "lastModified": "2026-12-29"
     },
     {
+      "path": "/guide/",
+      "contentKey": "guide",
+      "title": "Project Timeline Guide: Counted Example, Planning and Date Rules",
+      "description": "A worked guide to planning with the project timeline generator: a counted four-row example, scale choices, dependency and date rules, and the checks to run before you present.",
+      "index": true,
+      "canonical": "/guide/",
+      "navLabel": "Guide",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "lastModified": "2026-12-29"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Project Timeline Generator Privacy Policy",
@@ -160,6 +173,10 @@
     {
       "label": "Timeline Generator",
       "href": "/"
+    },
+    {
+      "label": "Guide",
+      "href": "/guide/"
     }
   ],
   "navGroups": [],

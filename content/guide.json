@@ -1,0 +1,223 @@
+{
+  "title": "Project timeline guide: counted example, planning and date rules",
+  "description": "A worked guide to planning with the project timeline generator: a counted four-row example, scale choices, dependency and date rules, and the checks to run before you present.",
+  "h1": "The project timeline guide",
+  "heroText": "Everything on the home page in depth: a counted four-row example you can load and edit, how to lay a plan out so it reads, which scale fits which review, how dates and dependencies are counted, and what to check before you present.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "worked-example",
+      "title": "A four-row plan, counted",
+      "body": "Here is a small plan built in the project timeline generator, with the figures the chart produces. Every number below follows from counting both the start day and the end day.",
+      "items": [
+        {
+          "title": "Discovery, 1 to 10 April 2026",
+          "body": "Ten calendar days, both ends counted, owned by one person and still at zero progress."
+        },
+        {
+          "title": "Build, 13 April to 8 May 2026",
+          "body": "Twenty-six days, and it cannot begin before discovery has finished, so the two rows are linked finish-to-start."
+        },
+        {
+          "title": "Move discovery to 14 April 2026",
+          "body": "The preview shows build pushed to 24 April, eleven days later, and asks before anything moves. The link, not the calendar, decides the new dates."
+        },
+        {
+          "title": "Launch, 11 May 2026",
+          "body": "A milestone with no duration, three days after the build row ends, so the gap before the launch shows on the chart."
+        },
+        {
+          "title": "The same plan, exported",
+          "body": "The CSV repeats the same dates and the same day counts, so a spreadsheet shows what the chart shows."
+        }
+      ]
+    },
+    {
+      "id": "plan-the-work",
+      "title": "Laying out a plan that reads",
+      "body": "A timeline is read top to bottom and left to right, so the order of the rows is the order of the story. Three habits make a chart easier to read at a glance.",
+      "items": [
+        {
+          "title": "Group the rows into phases",
+          "body": "Put the tasks of one phase next to each other, with the phase named in the row. A reader finds the phase instead of counting bars."
+        },
+        {
+          "title": "Keep one owner per row",
+          "body": "A row with two owners cannot say who is late. Split the work into two rows when two people carry it, and the progress figures stay honest."
+        },
+        {
+          "title": "Put a milestone where a decision is made",
+          "body": "A sign-off, a demo or a launch is a date, not a duration. Marking it as a milestone keeps the gate visible even when the bars around it are long."
+        },
+        {
+          "title": "Show progress that is real",
+          "body": "A percentage you update before a status meeting is worth more than a bar that is always full. Leave a task at zero until work has actually started."
+        }
+      ]
+    },
+    {
+      "id": "launch-sample",
+      "title": "The launch sample you can edit",
+      "body": "The sample inside this project timeline generator is a product launch plan, not a fixed template: every row, date and link in it can be changed or deleted.",
+      "items": [
+        {
+          "title": "Discovery and scope",
+          "body": "Two weeks of interviews and a written scope, owned by whoever runs the project."
+        },
+        {
+          "title": "Build and review",
+          "body": "The longest block on the chart, with a review milestone at the end of each round so a slip shows up early."
+        },
+        {
+          "title": "Launch day",
+          "body": "A milestone with no duration, placed where the build and the marketing rows both end."
+        },
+        {
+          "title": "Follow-up",
+          "body": "A short block after the launch for support and the first round of fixes, so the plan does not end on the launch date."
+        },
+        {
+          "title": "Owners are placeholders",
+          "body": "The sample names generic owners. Replace them with the people who will do the work before the chart goes into a report."
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-scale",
+      "title": "Choosing the scale",
+      "body": "In the project timeline generator the same plan reads differently at each scale, and the scale you pick is usually decided by how far away the reader sits.",
+      "items": [
+        {
+          "title": "Day, for the week you are in",
+          "body": "Day scale names every date, which is what a standup needs when a task is due on Thursday and not on Friday."
+        },
+        {
+          "title": "Week, for a project review",
+          "body": "Week scale keeps the bars long enough to read the labels while a whole month still fits across the screen."
+        },
+        {
+          "title": "Month, for a roadmap",
+          "body": "The month view drops the daily detail and shows a quarter as a shape: where the work bunches up and where it thins out."
+        },
+        {
+          "title": "What the scale never changes",
+          "body": "The dates themselves stay the same in every view. A task that starts on 13 April starts on 13 April at day, week and month scale."
+        }
+      ]
+    },
+    {
+      "id": "date-and-dependency-rules",
+      "title": "How dates and dependencies are counted",
+      "body": "Durations are counted in calendar days, inclusive, in your own local dates. The start day and the end day both count, so a task is never a day shorter than the calendar says.",
+      "items": [
+        {
+          "title": "A same-day task is one day",
+          "body": "Start and end on the same date and the task lasts one calendar day, not zero."
+        },
+        {
+          "title": "Leap years are counted",
+          "body": "From 28 February 2028 to 1 March 2028 the chart counts three days, because 2028 is a leap year and 29 February is a real date on it."
+        },
+        {
+          "title": "A year boundary changes nothing",
+          "body": "A task from 28 December 2026 to 4 January 2027 is eight days; the count does not restart at the new year."
+        },
+        {
+          "title": "Clock changes do not shorten a day",
+          "body": "US clocks move forward on the second Sunday in March, [under the Uniform Time Act](https://www.law.cornell.edu/uscode/text/15/260a). That 23-hour day still counts as one calendar day here."
+        },
+        {
+          "title": "Reversed dates are refused",
+          "body": "An end date earlier than the start date is blocked instead of being drawn backwards, so a mistyped year cannot quietly move a task into the past."
+        },
+        {
+          "title": "Cycles are refused",
+          "body": "Dependency cycles are refused: a chain of links that would end up waiting on itself is rejected, so two tasks cannot each be the reason the other starts."
+        },
+        {
+          "title": "A shift is previewed first",
+          "body": "The shift preview lists the rows that would move and by how many days when you change a date other tasks depend on. Nothing moves until you accept it."
+        },
+        {
+          "title": "Calendar days, not working days",
+          "body": "Weekends and public holidays count. There is no working-day calendar, so a plan that must skip a holiday needs its dates set by hand."
+        },
+        {
+          "title": "Only the date matters",
+          "body": "Times of day are ignored: a task is a whole day, so a start time cannot make a bar half a day long."
+        }
+      ]
+    },
+    {
+      "id": "before-you-present",
+      "title": "Checks before you present",
+      "body": "A chart that goes into a meeting is worth four minutes of checking, mostly for dates typed in a hurry.",
+      "items": [
+        {
+          "title": "Read the years",
+          "body": "A date typed with the wrong year is the most common error, and it shows up as a bar sitting far from the rest of the plan."
+        },
+        {
+          "title": "Look at the today line",
+          "body": "If the line sits off the visible part of the chart, the plan on screen is not the stretch of work the meeting is about."
+        },
+        {
+          "title": "Follow each link",
+          "body": "A link that points at the wrong row pushes the wrong tasks later. Read the chain once, from the first row to the last."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When something is refused",
+      "body": "Four things are refused or get in the way on purpose, and each has a short fix.",
+      "items": [
+        {
+          "title": "The end date is before the start",
+          "body": "The chart will not draw a bar that runs backwards. Check the year first: a date typed in the wrong year is the usual cause."
+        },
+        {
+          "title": "A dependency will not attach",
+          "body": "The link would make a task wait on itself, so it is refused. Remove the earlier link in the chain and the new one can be added."
+        },
+        {
+          "title": "A milestone has no bar to stretch",
+          "body": "A milestone is a single date, so it has no length. Give the task a start and an end if it has to last longer than a day."
+        },
+        {
+          "title": "The chart is wider than the screen",
+          "body": "A long plan at day scale runs past the edge. Read it at week or month scale, or scroll along the time axis."
+        },
+        {
+          "title": "A date reads one day off",
+          "body": "The chart uses the local dates of the browser it is open in. A plan typed on a machine in another time zone can read a day off when you open it here."
+        }
+      ]
+    },
+    {
+      "id": "cycle-example",
+      "title": "Why a loop is refused",
+      "body": "A chain of links that returns to its own start has no earliest date: every task in it waits for one that waits for it. A project timeline generator that let such a loop through could never place the first bar, so this chart refuses the link that closes the loop and leaves the other links untouched.",
+      "items": [
+        {
+          "title": "Build, review, sign-off",
+          "body": "Link build to review and review to sign-off, then try to link sign-off back to build. That third link closes the loop, so it is the one turned down."
+        },
+        {
+          "title": "Fix the cause",
+          "body": "Usually two tasks were linked in both directions by accident. Delete the link that runs against the direction the work really flows, then link the later task to the earlier one."
+        },
+        {
+          "title": "Break it at a decision",
+          "body": "When the work genuinely repeats, cut the chain where a decision is made and start the next task from that point instead of from the task before it."
+        }
+      ]
+    }
+  ]
+}
