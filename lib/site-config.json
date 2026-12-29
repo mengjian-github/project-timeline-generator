@@ -1134,6 +1134,8 @@
     }
   ],
   "footerNote": "Independent free browser tool run by its owner. Tasks stay in your browser and are never uploaded; exported PNG, PDF and CSV files are yours to use, with no watermark.",
+  "contactEmail": "hello@projecttimelinegenerator.com",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-Q6KEKLS0PN",
     "plausible": {
