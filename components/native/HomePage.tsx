@@ -33,74 +33,39 @@ export default function HomePage(props: {
           <p className="pt-short-answer">{c.heroText}</p>
         </div>
 
-        {(() => {
-          const visible = ["how-it-works", "export-and-privacy", "where-it-stops", "free-tier-terms"];
-          const shown = sections.filter((s) => visible.includes((s as { id: string }).id));
-          const depth = sections.filter((s) => !visible.includes((s as { id: string }).id));
-          const render = (list: typeof sections, inDetails: boolean) =>
-            list.map((section, idx) => {
-              const s = section as Record<string, unknown> & { id: string; title: string };
-              const body = (
+        {sections.map((section, idx) => {
+          const s = section as Record<string, unknown> & { id: string; title: string };
+          return (
+            <section key={s.id} id={s.id} className={`pt-section${idx % 2 === 1 ? " pt-section-alt" : ""}`} aria-labelledby={`h-${s.id}`} data-shipsite-sample={s.id === "worked-example" ? "" : undefined}>
+              <div className={`pt-section-inner ${s.id === "date-and-dependency-rules" ? "pt-split" : ""}`}>
+                <div className="pt-section-head">
+                  <h2 id={`h-${s.id}`}>{s.title}</h2>
+                </div>
                 <div className="pt-section-body">
                   <SectionExtra section={section as never} />
                 </div>
-              );
-              if (inDetails) {
-                return (
-                  <details key={s.id} id={s.id} className="pt-faq-item" data-shipsite-sample={s.id === "worked-example" ? "" : undefined}>
-                    <summary id={`h-${s.id}`}>{s.title}</summary>
-                    {body}
-                  </details>
-                );
-              }
-              return (
-                <section key={s.id} id={s.id} className={`pt-section${idx % 2 === 1 ? " pt-section-alt" : ""}`} aria-labelledby={`h-${s.id}`} data-shipsite-sample={s.id === "worked-example" ? "" : undefined}>
-                  <div className={`pt-section-inner ${s.id === "date-and-dependency-rules" ? "pt-split" : ""}`}>
-                    <div className="pt-section-head">
-                      <h2 id={`h-${s.id}`}>{s.title}</h2>
-                    </div>
-                    {body}
-                  </div>
-                </section>
-              );
-            });
-          return (
-            <>
-              {render(shown, false)}
-              {depth.length ? (
-                <section className="pt-section pt-faq-section" id="faq" aria-labelledby="faq-title">
-                  <div className="pt-section-inner pt-faq-block">
-                    <div className="pt-section-head">
-                      <h2 id="faq-title">Questions about timelines and exports</h2>
-                    </div>
-                    <div className="pt-faq">
-                      {depth.map((section) => {
-                        const s = section as Record<string, unknown> & { id: string; title: string };
-                        return (
-                          <details key={s.id} id={s.id} className="pt-faq-item" data-shipsite-sample={s.id === "worked-example" ? "" : undefined}>
-                            <summary id={`h-${s.id}`}>{s.title}</summary>
-                            <div className="pt-section-body">
-                              <SectionExtra section={section as never} />
-                            </div>
-                          </details>
-                        );
-                      })}
-                      {faq.map((item) => (
-                        <details key={item.question} className="pt-faq-item">
-                          <summary>{item.question}</summary>
-                          <p>{inline(item.answer)}</p>
-                        </details>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="pt-section-inner pt-end-cta">
-                    <a className="pt-primary pt-cta-link" href="#gantt-tool">{primaryCta.label}</a>
-                  </div>
-                </section>
-              ) : null}
-            </>
+              </div>
+            </section>
           );
-        })()}
+        })}
+
+        {faq.length ? (
+          <section className="pt-section pt-faq-section" id="faq">
+            <div className="pt-section-inner pt-faq-block">
+              <div className="pt-faq">
+                {faq.map((item) => (
+                  <details key={item.question} className="pt-faq-item">
+                    <summary>{item.question}</summary>
+                    <p>{inline(item.answer)}</p>
+                  </details>
+                ))}
+              </div>
+              <div className="pt-section-inner pt-end-cta">
+                <a className="pt-primary pt-cta-link" href="#gantt-tool">{primaryCta.label}</a>
+              </div>
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={cfg} />
     </>
