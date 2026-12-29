@@ -6,604 +6,259 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Project Timeline Generator: Free Online Gantt Chart Maker",
-    "description": "Free project timeline generator and Gantt chart maker. Add tasks, owners, dates, milestones and dependencies in your browser, then export a clean PNG. No sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Timeline Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "d02235381e3b43fdf111f8570bc61777020271b30811b41e28d804deaf95c830",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:93aea36de2bac21c4f7b710357e067e779be24d838f49084c0e2fe4b8a821ebd",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Project Timeline Generator Privacy Policy",
-    "description": "How Project Timeline Generator handles your timeline: it runs in your browser, task rows are not uploaded, and no account is required.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6422cce23c95ca3a2e3f907c7d9cf898289c354179ac85f18fbe21abd4c6a945",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1b8dfee926e7fe8d8434d9b8b399a139139bedc7698f6d5d7985a06625a55fea",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Project Timeline Generator Terms of Use",
-    "description": "The terms for using Project Timeline Generator: free to use, your timeline is yours, and what the tool does not promise.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dbc94329a73dfe4f30c82ea2fe7bceeb5bbc306564bf669ba4444052d4804860",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:09e5db4c7f9f12cea745a47e727f2df96b81e63f9f986127cb070491dd086aed",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Project Timeline Generator Contact",
-    "description": "Write to the owner of Project Timeline Generator about a wrong result, a missing feature or a privacy question, and what to include so it can be answered.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a2991319f04001c4ba4a5815ac3ff5d49393adfe0ef9451506c14adf1d435851",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8963140605a0a16ef916b645ddafb749e4ad8442de13239afdd83b5e976d12f6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Project Timeline Generator Cookie Policy",
-    "description": "Project Timeline Generator sets no advertising or tracking cookies; the tool runs in your browser and needs no sign-in.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Project Timeline Generator Cookie Policy",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6a8281da1782066e2c16677cdf81028c77da620dcec8c59fff39a31153c2f3b1",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b4c93067a61442c92b679b41d03a9fb2e484d7335084a2752b2dd8f03c4474c3",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Project Timeline Generator: Free Online Gantt Chart Maker",
+      "description": "Free project timeline generator and Gantt chart maker. Add tasks, owners, dates, milestones and dependencies in your browser, then export a clean PNG. No sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Timeline Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d02235381e3b43fdf111f8570bc61777020271b30811b41e28d804deaf95c830",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:93aea36de2bac21c4f7b710357e067e779be24d838f49084c0e2fe4b8a821ebd",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Project Timeline Generator Privacy Policy",
+      "description": "How Project Timeline Generator handles your timeline: it runs in your browser, task rows are not uploaded, and no account is required.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6422cce23c95ca3a2e3f907c7d9cf898289c354179ac85f18fbe21abd4c6a945",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1b8dfee926e7fe8d8434d9b8b399a139139bedc7698f6d5d7985a06625a55fea",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Project Timeline Generator Terms of Use",
+      "description": "The terms for using Project Timeline Generator: free to use, your timeline is yours, and what the tool does not promise.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dbc94329a73dfe4f30c82ea2fe7bceeb5bbc306564bf669ba4444052d4804860",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:09e5db4c7f9f12cea745a47e727f2df96b81e63f9f986127cb070491dd086aed",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Project Timeline Generator Contact",
+      "description": "Write to the owner of Project Timeline Generator about a wrong result, a missing feature or a privacy question, and what to include so it can be answered.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a2991319f04001c4ba4a5815ac3ff5d49393adfe0ef9451506c14adf1d435851",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8963140605a0a16ef916b645ddafb749e4ad8442de13239afdd83b5e976d12f6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Project Timeline Generator Cookie Policy",
+      "description": "Project Timeline Generator sets no advertising or tracking cookies; the tool runs in your browser and needs no sign-in.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Project Timeline Generator Cookie Policy",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6a8281da1782066e2c16677cdf81028c77da620dcec8c59fff39a31153c2f3b1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b4c93067a61442c92b679b41d03a9fb2e484d7335084a2752b2dd8f03c4474c3",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "Timeline Generator",
-    "href": "/"
-  }
-],
+    {
+      "label": "Timeline Generator",
+      "href": "/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#edf2f8",
-  "surface": "#ffffff",
-  "text": "#10243e",
-  "accent": "#143b66",
-  "font": "Public Sans, system-ui, -apple-system, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "hero-tool",
-    "how-it-works",
-    "worked-example",
-    "plan-the-work",
-    "launch-sample",
-    "choosing-a-scale",
-    "date-and-dependency-rules",
-    "export-and-privacy",
-    "before-you-present",
-    "where-it-stops",
-    "free-tier-terms",
-    "troubleshooting"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.28,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1280,
-  "colors": {
     "background": "#edf2f8",
     "surface": "#ffffff",
     "text": "#10243e",
     "accent": "#143b66",
-    "secondary": "#e59a23",
-    "gradient": {
-      "angle": 180,
-      "from": "#d3dce6",
-      "to": "#acbbcc"
+    "font": "Public Sans, system-ui, -apple-system, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "hero-tool",
+      "how-it-works",
+      "worked-example",
+      "plan-the-work",
+      "launch-sample",
+      "choosing-a-scale",
+      "date-and-dependency-rules",
+      "export-and-privacy",
+      "before-you-present",
+      "where-it-stops",
+      "free-tier-terms",
+      "troubleshooting"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.28,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1280,
+    "colors": {
+      "background": "#edf2f8",
+      "surface": "#ffffff",
+      "text": "#10243e",
+      "accent": "#143b66",
+      "secondary": "#e59a23",
+      "gradient": {
+        "angle": 180,
+        "from": "#d3dce6",
+        "to": "#acbbcc"
+      },
+      "font": "Public Sans, system-ui, -apple-system, sans-serif",
+      "headingFont": "Chivo, Public Sans, system-ui, sans-serif"
     },
-    "font": "Public Sans, system-ui, -apple-system, sans-serif",
-    "headingFont": "Chivo, Public Sans, system-ui, sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "primary": "",
-    "secondary": "",
-    "input": "",
-    "select": "",
-    "slider": "",
-    "cards": "",
-    "steps": "",
-    "table": "",
-    "faq": "",
-    "actions": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.05,
-      "section": 1.05
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "primary": "",
+      "secondary": "",
+      "input": "",
+      "select": "",
+      "slider": "",
+      "cards": "",
+      "steps": "",
+      "table": "",
+      "faq": "",
+      "actions": ""
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.2, 0.8, 0.2, 1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Ten calendar days, both ends counted.",
-    "lede": "Plan tasks, owners, milestones and dependencies in your browser, then export a clean Gantt chart with no sign-up and no watermark."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "常规左中右页眉：左端深蓝三横条与琥珀菱形印记加 Project Timeline Generator 字标，链接 Tim"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.05
       },
-      {
-        "type": "group",
-        "variant": "HeroTool 首屏舞台：冷蓝雾场 #EDF2F8 承托单行紧凑 H1 与横贯全宽的白色 ToolFrame，H1 与",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "HeroTool 的头部只放一行紧凑 H1 'Free project timeline generator'（Chiv",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "一整块白色工作台（#FFFFFF，2px #5B6F88 边，14px 圆角）：第一行左侧安静下划线示例入口 'Try",
-            "emphasis": "lead",
-            "capability": "gantt-timeline-editor",
-            "motion": "拖条或键盘改期时任务条在 150ms 内平移到新位置并高亮受影响依赖链；减少动态偏好下全部瞬时完成"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "工作台底边内部一行 role=status 活文本：空白态说明本地保存与不上传，成功报草稿已存或 timeline.pn"
-          }
-        ]
-      },
-      {
-        "type": "prose",
-        "variant": "紧跟工具的短答与建造节拍：先渲染 opening 短答一段（行宽 68 字符），再接 how-it-works 六条普通",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "四行实算与导出五个无框题文行：Discovery 的 10 天、Build 的 26 天与顺延到 24 April 的数",
-                "source": "worked-example"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "栏宽原创几何插图 /images/milestone-dependency.png，12px 圆角无描边，图下 14px",
-                "source": "date-and-dependency-rules",
-                "label": "finish-to-start 依赖与琥珀里程碑抽象图版"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "四条无框题文行两列排，标题 Chivo 19px 在上、一句正文在下，行距一致",
-                "source": "plan-the-work"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "示例构成五条题文行落在 #E2EAF4 平涂色阶块上，末尾接一条带下划线的载入示例链接回 #tool",
-                "source": "launch-sample"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "aside",
-            "span": 5,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "日期与依赖规则以左侧普通数字纵向排成参考栏（数字用 #143B66），闰年与夏令时数字等宽突出",
-                "source": "date-and-dependency-rules"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "Day / Week / Month / 不变量四条题文行，每条右侧可配该比例的一小段代码绘制刻度尺示意",
-                "source": "choosing-a-scale"
-              },
-              {
-                "type": "cards",
-                "variant": "导出与隐私六条题文行，CSV 转义规则与不上传承诺各说一次，附 /privacy/ 与 /cookies/ 原文链接",
-                "source": "export-and-privacy"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "会前核对题文行，左侧配代码绘制的琥珀小菱形项目符",
-                "source": "before-you-present"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "诚实边界四条题文行，整组落在 #E2EAF4 下压色阶上，无描边",
-                "source": "where-it-stops"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "table",
-        "variant": "免费条款三列对照表：表头下 2px #143B66 实线、偶行 #E2EAF4 底，Visme 来源链到 https:/",
-        "source": "free-tier-terms"
-      },
-      {
-        "type": "cards",
-        "variant": "被拒绝的情况排成无框症状与修法题文行，标题即症状、一句给修法",
-        "source": "troubleshooting"
-      },
-      {
-        "type": "cards",
-        "variant": "环路为何被拒：一段说明导语（68 字符宽）加三条无框题文行，配代码绘制的环路拦截小图",
-        "source": "cycle-example"
-      },
-      {
-        "type": "faq",
-        "variant": "原生 disclosure 单列问上答下，无框无底色无分割线，问题 Chivo 19px，点击区 ≥44px，保留正文内",
-        "label": "页面底部常见问题"
-      },
-      {
-        "type": "actions",
-        "variant": "全页唯一收尾带：深海军蓝 #143B66 平涂块（16px 圆角）承载冻结标题 'Draw the plan now'",
-        "source": "start-your-timeline"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.2, 0.8, 0.2, 1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深海军蓝 #143B66 短题带：白色一行紧凑页面标题与一句冻结导语（白字），右端一枚小琥珀菱形，不放图片"
-        },
-        {
-          "type": "prose",
-          "variant": "白底阅读块，行宽 70 字符，左对齐，段间距半行到一行",
-          "source": "what-stays-on-your-device"
-        },
-        {
-          "type": "prose",
-          "variant": "白底阅读块，与上一块共享同一内容左缘",
-          "source": "what-the-site-does-see"
-        },
-        {
-          "type": "cards",
-          "variant": "问答式无框题文行，整组落在 #E2EAF4 浅蓝灰平涂色阶上",
-          "source": "privacy-questions"
-        },
-        {
-          "type": "prose",
-          "variant": "简短结尾段，保留回首页工具链接",
-          "source": "policy-changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Ten calendar days, both ends counted.",
+      "lede": "Plan tasks, owners, milestones and dependencies in your browser, then export a clean Gantt chart with no sign-up and no watermark."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深海军蓝 #143B66 短题带：白色页面标题与导语，与 privacy 同一外壳语言"
-        },
-        {
-          "type": "prose",
-          "variant": "白底阅读块，行宽 70 字符",
-          "source": "using-the-tool"
-        },
-        {
-          "type": "cards",
-          "variant": "日期与依赖条款逐条无框题文行，关键天数 tabular-nums",
-          "source": "date-and-dependency-behaviour"
-        },
-        {
-          "type": "cards",
-          "variant": "不承诺事项整组落在 #E2EAF4 下压色阶上，诚实边界一目了然",
-          "source": "what-it-does-not-promise"
-        },
-        {
-          "type": "prose",
-          "variant": "简短结尾段",
-          "source": "changes-to-these-terms"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深海军蓝 #143B66 短题带：H1 'Contact Project Timeline Generator' 与一句"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "首屏即可用的联系表单卡片（页面标记使用 form data-shipsite-contact，含 name、email、"
-                },
-                {
-                  "type": "prose",
-                  "variant": "谁来回复与何时回复的安静阅读块，事实只说一次",
-                  "source": "who-answers"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "来信主题四条无框题文行",
-                  "source": "what-to-write-about"
-                },
-                {
-                  "type": "steps",
-                  "variant": "写清日期/依赖问题的编号清单（普通数字 #143B66）",
-                  "source": "what-to-include"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "帮不上的范围三条题文行，落在 #E2EAF4 平涂色阶上，不重复上面的字段说明",
-          "source": "what-this-site-cannot-help-with"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "深海军蓝 #143B66 短题带：Cookie Policy 标题与导语，白字"
-        },
-        {
-          "type": "prose",
-          "variant": "白底阅读块，行宽 70 字符",
-          "source": "cookies-this-site-uses"
-        },
-        {
-          "type": "prose",
-          "variant": "白底阅读块，浏览器本地存储说明加代码绘制的本地存储小示意",
-          "source": "what-your-browser-keeps"
-        },
-        {
-          "type": "cards",
-          "variant": "三条问答式无框题文行，落在 #E2EAF4 色阶上",
-          "source": "cookie-questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -782,339 +437,708 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "gantt-timeline-editor",
-    "title": "Project Timeline Generator",
-    "jtbd": "Edit an interactive Gantt timeline in the browser: task rows with owner, start date, end date, progress, milestone and finish-to-start dependencies; drag bars; keyboard and touch date controls; day, week and month zoom with a today line.",
-    "inputs": [
-      {
-        "id": "task",
-        "kind": "text",
-        "label": "Task name",
-        "help": "Task rows render with [data-task-row]; inclusive duration appears inside each row in [data-task-days] as text such as '3 days' or '1 day'. The tool root exposes [data-tool-output] wrapping the schedul",
-        "placeholder": "e.g. Beta rollout"
-      },
-      {
-        "id": "owner",
-        "kind": "text",
-        "label": "Owner",
-        "placeholder": "Owner name"
-      },
-      {
-        "id": "start",
-        "kind": "text",
-        "label": "Start date",
-        "help": "Local YYYY-MM-DD date; a native date input or formatted text date control with a date picker both work.",
-        "placeholder": "YYYY-MM-DD"
-      },
-      {
-        "id": "end",
-        "kind": "text",
-        "label": "End date",
-        "help": "Reversed ranges show the exact inline error 'End date must be on or after the start date', set data-state='error' on the status region, and do not add or move any bar.",
-        "placeholder": "YYYY-MM-DD"
-      },
-      {
-        "id": "progress",
-        "kind": "number",
-        "label": "Progress",
-        "placeholder": "0"
-      },
-      {
-        "id": "milestone",
-        "kind": "select",
-        "label": "Milestone",
-        "options": [
+  },
+  "routeCompositions": {
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "no",
-            "label": "No"
+            "type": "nav"
           },
           {
-            "value": "yes",
-            "label": "Yes"
+            "type": "hero",
+            "variant": "深海军蓝 #143B66 短题带：白色一行紧凑页面标题与一句冻结导语（白字），右端一枚小琥珀菱形，不放图片"
+          },
+          {
+            "type": "prose",
+            "variant": "白底阅读块，行宽 70 字符，左对齐，段间距半行到一行",
+            "source": "what-stays-on-your-device"
+          },
+          {
+            "type": "prose",
+            "variant": "白底阅读块，与上一块共享同一内容左缘",
+            "source": "what-the-site-does-see"
+          },
+          {
+            "type": "cards",
+            "variant": "问答式无框题文行，整组落在 #E2EAF4 浅蓝灰平涂色阶上",
+            "source": "privacy-questions"
+          },
+          {
+            "type": "prose",
+            "variant": "简短结尾段，保留回首页工具链接",
+            "source": "policy-changes"
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "id": "depends-on",
-        "kind": "text",
-        "label": "Depends on",
-        "help": "Finish-to-start links; dependency cycles are refused with an inline message starting 'This would create a circular dependency:'. Chart today line element is [data-today-line], milestone markers carry",
-        "placeholder": "Predecessor task name"
       }
-    ],
-    "output": {
-      "label": "Editable Gantt chart and task schedule",
-      "description": "One bounded workbench showing aligned task rows ([data-task-row] with [data-task-days]) beside a code-drawn SVG Gantt canvas with [data-today-line], [data-bar] bars and [data-milestone] amber diamonds"
     },
-    "acceptance": [
-      {
-        "id": "leap-day-inclusive-duration",
-        "given": {
-          "task": "Leap audit",
-          "owner": "Maya",
-          "start": "2028-02-28",
-          "end": "2028-03-01",
-          "progress": "0",
-          "milestone": "no"
-        },
-        "expect": [
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "Leap audit"
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深海军蓝 #143B66 短题带：白色页面标题与导语，与 privacy 同一外壳语言"
+          },
+          {
+            "type": "prose",
+            "variant": "白底阅读块，行宽 70 字符",
+            "source": "using-the-tool"
+          },
+          {
+            "type": "cards",
+            "variant": "日期与依赖条款逐条无框题文行，关键天数 tabular-nums",
+            "source": "date-and-dependency-behaviour"
+          },
+          {
+            "type": "cards",
+            "variant": "不承诺事项整组落在 #E2EAF4 下压色阶上，诚实边界一目了然",
+            "source": "what-it-does-not-promise"
+          },
+          {
+            "type": "prose",
+            "variant": "简短结尾段",
+            "source": "changes-to-these-terms"
+          },
+          {
+            "type": "footer"
           }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-task-row]",
-            "min": 1,
-            "max": 1
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-task-days]",
-            "contains": "3"
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "same-day-one-day-and-week-zoom",
-        "given": {
-          "task": "Cutover",
-          "start": "2027-01-04",
-          "end": "2027-01-04"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Cutover"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-task-days]",
-            "contains": "1"
-          },
-          {
-            "do": "click",
-            "target": "[data-scale=week]"
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-scale=week]",
-            "attr": "aria-pressed",
-            "equals": "true"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-today-line]",
-            "min": 1,
-            "max": 1
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "product-launch-sample-and-month",
-        "given": {},
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Launch"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Try the product launch example"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-task-row]",
-            "min": 6,
-            "max": 12
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-milestone]",
-            "min": 1
-          },
-          {
-            "do": "click",
-            "target": "[data-scale=month]"
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-scale=month]",
-            "attr": "aria-pressed",
-            "equals": "true"
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "reversed-dates-refused-inline",
-        "given": {
-          "task": "Backwards window",
-          "start": "2028-03-10",
-          "end": "2028-03-05"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "End date must be on or after the start date"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-task-row]",
-            "min": 0,
-            "max": 0
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "export-csv-from-current-chart",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Try the product launch example"
-          },
-          {
-            "do": "assert-count",
-            "target": "[data-task-row]",
-            "min": 6
-          },
-          {
-            "do": "download",
-            "target": "Export CSV",
-            "type": "csv"
-          }
-        ],
-        "expectedState": "success"
+        ]
       }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深海军蓝 #143B66 短题带：H1 'Contact Project Timeline Generator' 与一句"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "首屏即可用的联系表单卡片（页面标记使用 form data-shipsite-contact，含 name、email、"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "谁来回复与何时回复的安静阅读块，事实只说一次",
+                    "source": "who-answers"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "来信主题四条无框题文行",
+                    "source": "what-to-write-about"
+                  },
+                  {
+                    "type": "steps",
+                    "variant": "写清日期/依赖问题的编号清单（普通数字 #143B66）",
+                    "source": "what-to-include"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "帮不上的范围三条题文行，落在 #E2EAF4 平涂色阶上，不重复上面的字段说明",
+            "source": "what-this-site-cannot-help-with"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "深海军蓝 #143B66 短题带：Cookie Policy 标题与导语，白字"
+          },
+          {
+            "type": "prose",
+            "variant": "白底阅读块，行宽 70 字符",
+            "source": "cookies-this-site-uses"
+          },
+          {
+            "type": "prose",
+            "variant": "白底阅读块，浏览器本地存储说明加代码绘制的本地存储小示意",
+            "source": "what-your-browser-keeps"
+          },
+          {
+            "type": "cards",
+            "variant": "三条问答式无框题文行，落在 #E2EAF4 色阶上",
+            "source": "cookie-questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "常规左中右页眉：左端深蓝三横条与琥珀菱形印记加 Project Timeline Generator 字标，链接 Tim"
+          },
+          {
+            "type": "group",
+            "variant": "HeroTool 首屏舞台：冷蓝雾场 #EDF2F8 承托单行紧凑 H1 与横贯全宽的白色 ToolFrame，H1 与",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "HeroTool 的头部只放一行紧凑 H1 'Free project timeline generator'（Chiv",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "一整块白色工作台（#FFFFFF，2px #5B6F88 边，14px 圆角）：第一行左侧安静下划线示例入口 'Try",
+                "emphasis": "lead",
+                "capability": "gantt-timeline-editor",
+                "motion": "拖条或键盘改期时任务条在 150ms 内平移到新位置并高亮受影响依赖链；减少动态偏好下全部瞬时完成"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "工作台底边内部一行 role=status 活文本：空白态说明本地保存与不上传，成功报草稿已存或 timeline.pn"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "紧跟工具的短答与建造节拍：先渲染 opening 短答一段（行宽 68 字符），再接 how-it-works 六条普通",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四行实算与导出五个无框题文行：Discovery 的 10 天、Build 的 26 天与顺延到 24 April 的数",
+                    "source": "worked-example"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "栏宽原创几何插图 /images/milestone-dependency.png，12px 圆角无描边，图下 14px",
+                    "source": "date-and-dependency-rules",
+                    "label": "finish-to-start 依赖与琥珀里程碑抽象图版"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "四条无框题文行两列排，标题 Chivo 19px 在上、一句正文在下，行距一致",
+                    "source": "plan-the-work"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "示例构成五条题文行落在 #E2EAF4 平涂色阶块上，末尾接一条带下划线的载入示例链接回 #tool",
+                    "source": "launch-sample"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "日期与依赖规则以左侧普通数字纵向排成参考栏（数字用 #143B66），闰年与夏令时数字等宽突出",
+                    "source": "date-and-dependency-rules"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Day / Week / Month / 不变量四条题文行，每条右侧可配该比例的一小段代码绘制刻度尺示意",
+                    "source": "choosing-a-scale"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "导出与隐私六条题文行，CSV 转义规则与不上传承诺各说一次，附 /privacy/ 与 /cookies/ 原文链接",
+                    "source": "export-and-privacy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "会前核对题文行，左侧配代码绘制的琥珀小菱形项目符",
+                    "source": "before-you-present"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "诚实边界四条题文行，整组落在 #E2EAF4 下压色阶上，无描边",
+                    "source": "where-it-stops"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "免费条款三列对照表：表头下 2px #143B66 实线、偶行 #E2EAF4 底，Visme 来源链到 https:/",
+            "source": "free-tier-terms"
+          },
+          {
+            "type": "cards",
+            "variant": "被拒绝的情况排成无框症状与修法题文行，标题即症状、一句给修法",
+            "source": "troubleshooting"
+          },
+          {
+            "type": "cards",
+            "variant": "环路为何被拒：一段说明导语（68 字符宽）加三条无框题文行，配代码绘制的环路拦截小图",
+            "source": "cycle-example"
+          },
+          {
+            "type": "faq",
+            "variant": "原生 disclosure 单列问上答下，无框无底色无分割线，问题 Chivo 19px，点击区 ≥44px，保留正文内",
+            "label": "页面底部常见问题"
+          },
+          {
+            "type": "actions",
+            "variant": "全页唯一收尾带：深海军蓝 #143B66 平涂块（16px 圆角）承载冻结标题 'Draw the plan now'",
+            "source": "start-your-timeline"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "gantt-timeline-editor",
+      "title": "Project Timeline Generator",
+      "jtbd": "Edit an interactive Gantt timeline in the browser: task rows with owner, start date, end date, progress, milestone and finish-to-start dependencies; drag bars; keyboard and touch date controls; day, week and month zoom with a today line.",
+      "inputs": [
+        {
+          "id": "task",
+          "kind": "text",
+          "label": "Task name",
+          "help": "Task rows render with [data-task-row]; inclusive duration appears inside each row in [data-task-days] as text such as '3 days' or '1 day'. The tool root exposes [data-tool-output] wrapping the schedul",
+          "placeholder": "e.g. Beta rollout"
+        },
+        {
+          "id": "owner",
+          "kind": "text",
+          "label": "Owner",
+          "placeholder": "Owner name"
+        },
+        {
+          "id": "start",
+          "kind": "text",
+          "label": "Start date",
+          "help": "Local YYYY-MM-DD date; a native date input or formatted text date control with a date picker both work.",
+          "placeholder": "YYYY-MM-DD"
+        },
+        {
+          "id": "end",
+          "kind": "text",
+          "label": "End date",
+          "help": "Reversed ranges show the exact inline error 'End date must be on or after the start date', set data-state='error' on the status region, and do not add or move any bar.",
+          "placeholder": "YYYY-MM-DD"
+        },
+        {
+          "id": "progress",
+          "kind": "number",
+          "label": "Progress",
+          "placeholder": "0"
+        },
+        {
+          "id": "milestone",
+          "kind": "select",
+          "label": "Milestone",
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "yes",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "depends-on",
+          "kind": "text",
+          "label": "Depends on",
+          "help": "Finish-to-start links; dependency cycles are refused with an inline message starting 'This would create a circular dependency:'. Chart today line element is [data-today-line], milestone markers carry",
+          "placeholder": "Predecessor task name"
+        }
+      ],
+      "output": {
+        "label": "Editable Gantt chart and task schedule",
+        "description": "One bounded workbench showing aligned task rows ([data-task-row] with [data-task-days]) beside a code-drawn SVG Gantt canvas with [data-today-line], [data-bar] bars and [data-milestone] amber diamonds"
+      },
+      "acceptance": [
+        {
+          "id": "leap-day-inclusive-duration",
+          "given": {
+            "task": "Leap audit",
+            "owner": "Maya",
+            "start": "2028-02-28",
+            "end": "2028-03-01",
+            "progress": "0",
+            "milestone": "no"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Leap audit"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-task-row]",
+              "min": 1,
+              "max": 1
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-task-days]",
+              "contains": "3"
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "same-day-one-day-and-week-zoom",
+          "given": {
+            "task": "Cutover",
+            "start": "2027-01-04",
+            "end": "2027-01-04"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Cutover"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-task-days]",
+              "contains": "1"
+            },
+            {
+              "do": "click",
+              "target": "[data-scale=week]"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-scale=week]",
+              "attr": "aria-pressed",
+              "equals": "true"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-today-line]",
+              "min": 1,
+              "max": 1
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "product-launch-sample-and-month",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Launch"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Try the product launch example"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-task-row]",
+              "min": 6,
+              "max": 12
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-milestone]",
+              "min": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-scale=month]"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-scale=month]",
+              "attr": "aria-pressed",
+              "equals": "true"
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "reversed-dates-refused-inline",
+          "given": {
+            "task": "Backwards window",
+            "start": "2028-03-10",
+            "end": "2028-03-05"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "End date must be on or after the start date"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-task-row]",
+              "min": 0,
+              "max": 0
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "export-csv-from-current-chart",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Try the product launch example"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-task-row]",
+              "min": 6
+            },
+            {
+              "do": "download",
+              "target": "Export CSV",
+              "type": "csv"
+            }
+          ],
+          "expectedState": "success"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Everything runs in your browser. Tasks, owners and dates are never uploaded or logged; a draft is kept in local storage on your device and can be cleared with Clear timeline."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Edit an interactive Gantt timeline in the browser: task rows with owner, start date, end date, progress, milestone and finish-to-start dependencies; drag bars; keyboard and touch date controls; day, week and month zoom with a today line."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Everything runs in your browser. Tasks, owners and dates are never uploaded or logged; a draft is kept in local storage on your device and can be cleared with Clear timeline."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Edit an interactive Gantt timeline in the browser: task rows with owner, start date, end date, progress, milestone and finish-to-start dependencies; drag bars; keyboard and touch date controls; day, week and month zoom with a today line."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "5a11b0bec941bbdaa4bad188396e471ee14fd8074c828a869b85a24bf4478b0b",
   "assetPlan": [
-  {
-    "path": "/images/entities/visme-free-tier.svg",
-    "subject": "Visme",
-    "purpose": "",
-    "alt": "Visme",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "visme-free-tier",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ganttile-free-tier.svg",
-    "subject": "Ganttile",
-    "purpose": "",
-    "alt": "Ganttile",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ganttile-free-tier",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/visme-free-tier.svg",
+      "subject": "Visme",
+      "purpose": "",
+      "alt": "Visme",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "visme-free-tier",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ganttile-free-tier.svg",
+      "subject": "Ganttile",
+      "purpose": "",
+      "alt": "Ganttile",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ganttile-free-tier",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root { --background: #EDF2F8; --surface: #FFFFFF; --surface-alt: #E2EAF4; --text: #10243E; --muted: #44576F; --accent: #143B66; --on-accent: #FFFFFF; --secondary: #E59A23; --line: #5B6F88; --soft-line: #C6D2E1; --chart-ground: #0E213B; --bar-base: #4A88C7; --bar-done: #B9E0FF; --today: #F0563D; --amber-wash: #FFF3D6; --danger: #B42318; --ok: #17653F; --radius: 14px; --radius-sm: 9px; }\nhtml, body { background: var(--background); color: var(--text); font-family: 'Public Sans', system-ui, -apple-system, sans-serif; }\nh1, h2, h3 { font-family: 'Chivo', 'Public Sans', system-ui, sans-serif; font-weight: 700; color: var(--text); letter-spacing: -0.015em; text-wrap: balance; }\na { color: var(--accent); text-underline-offset: 3px; }\na:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }\n.ss-header { background: var(--surface); color: var(--text); border-bottom: 2px solid var(--soft-line); }\n.ss-hero { background: var(--background); }\n.ss-tool { background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: none; }\ninput, select, textarea { background: #FFFFFF; color: var(--text); border: 2px solid #6E8098; border-radius: var(--radius-sm); font-family: inherit; accent-color: var(--accent); font-variant-numeric: tabular-nums; }\ninput:hover, select:hover, textarea:hover { border-color: var(--accent); }\ninput[aria-invalid='true'] { border-color: var(--danger); }\nselect { appearance: none; }\nbutton.ss-primary, .ss-primary { background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); border-radius: var(--radius-sm); font-weight: 600; box-shadow: none; min-height: 48px; cursor: pointer; }\nbutton.ss-primary:hover, .ss-primary:hover { background: #0E2C4F; border-color: #0E2C4F; }\nbutton.ss-primary:active, .ss-primary:active { background: #0A203B; }\n.ss-primary[aria-disabled='true'], button.ss-primary:disabled { background: #4C6A8F; border-color: #4C6A8F; color: #FFFFFF; cursor: not-allowed; opacity: 1; }\n.ss-secondary, button.ss-secondary { background: #FFFFFF; color: var(--accent); border: 2px solid #6E8098; border-radius: var(--radius-sm); font-weight: 600; box-shadow: none; min-height: 44px; cursor: pointer; }\n.ss-secondary:hover, button.ss-secondary:hover { background: #EAF0F8; border-color: var(--accent); }\n.ss-secondary:active { background: #DCE7F4; }\n.ss-secondary[aria-disabled='true'], button.ss-secondary:disabled { background: #F3F6FA; border-color: #B5C2D2; color: #5A6C83; cursor: not-allowed; }\n.quiet-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; background: none; border: 0; cursor: pointer; min-height: 44px; }\n.quiet-link:hover { color: #0A203B; background: #EAF0F8; }\n.gantt-canvas { background: var(--chart-ground); border-radius: 10px; color: #F5F9FF; }\n.field-error { color: var(--danger); font-weight: 600; }\n.shift-preview { background: var(--amber-wash); border-left: 4px solid var(--secondary); border-radius: 8px; color: var(--text); }\n.closing-band { background: var(--accent); color: #FFFFFF; border-radius: 16px; }\n.closing-band h2, .closing-band p { color: #FFFFFF; }\n.closing-band a { color: #F6B94A; text-decoration: underline; font-weight: 600; }\ntable { border-collapse: collapse; font-variant-numeric: tabular-nums; }\nthead tr { border-bottom: 2px solid var(--accent); }\ntbody tr:nth-child(even) { background: #E2EAF4; }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "gantt-timeline-editor"
+    "executableCapabilityIds": [
+      "gantt-timeline-editor"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Timeline Generator",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Timeline Generator",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Independent free browser tool run by its owner. Tasks stay in your browser and are never uploaded; exported PNG, PDF and CSV files are yours to use, with no watermark.",
+  "analyticsTags": {
+    "ga4": "G-Q6KEKLS0PN",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "projecttimelinegenerator.com"
+    }
   }
-],
-  "footerNote": "Independent free browser tool run by its owner. Tasks stay in your browser and are never uploaded; exported PNG, PDF and CSV files are yours to use, with no watermark."
 }

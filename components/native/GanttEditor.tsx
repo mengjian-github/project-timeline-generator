@@ -35,7 +35,7 @@ const EMPTY_FORM: FormState = {
   owner: "",
   start: "",
   end: "",
-  progress: "0",
+  progress: "",
   milestone: "no",
   dependsOn: "",
 };
