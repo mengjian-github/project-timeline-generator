@@ -7,6 +7,7 @@
 // every look.
 import "./frame.css";
 import "./globals.css";
+import AnalyticsLoader from "../components/AnalyticsLoader";
 import assets from "../lib/static-assets.json";
 
 // The prebuild names only local files that exist. Next's own app/icon and
@@ -28,5 +29,13 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  // The production analytics loader mounts once in the rendered body: it
+  // renders nothing itself and appends the configured tags from lib/site-config.json
+  // in a client effect (components/AnalyticsLoader.tsx).
+  return (
+    <>
+      <AnalyticsLoader />
+      {children}
+    </>
+  );
 }
