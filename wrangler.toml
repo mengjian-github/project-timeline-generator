@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9b2802b9-e2d-project-timelin.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9b2802b9-e2d"
 
 [env.preview]
 name = "shipsite-site-prj-9b2802b9-e2d-project-timelin-preview"
@@ -46,6 +47,7 @@ database_id = "45041955-ca6d-476c-ae69-033d0cbba3af"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9b2802b9-e2d-project-timelin.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_9b2802b9-e2d"
 
 [env.production]
 name = "shipsite-site-prj-9b2802b9-e2d-project-timelin"
@@ -71,3 +73,4 @@ database_id = "39eb73f3-2bb0-4f7a-a8ce-027d311752b1"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-9b2802b9-e2d-project-timelin.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_9b2802b9-e2d"
