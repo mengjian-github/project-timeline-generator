@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   addTask,
   chartRange,
@@ -40,7 +40,10 @@ const EMPTY_FORM: FormState = {
   dependsOn: "",
 };
 
-const ROW_H = 46;
+const ROW_H = 56;
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtTick(iso: string) { return `${MONTHS_SHORT[Number(iso.slice(5,7))-1]} ${iso.slice(8,10)}`; }
+function fmtDayShort(iso: string) { return fmtTick(iso); }
 
 type Strings = Record<string, string>;
 
@@ -53,6 +56,37 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
+  const [past, setPast] = useState<Task[][]>([]);
+  const [isSample, setIsSample] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const chartScrollRef = useRef<HTMLDivElement>(null);
+  const [chartAvail, setChartAvail] = useState(680);
+  useEffect(() => {
+    const el = chartScrollRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width;
+      if (w && w > 120) setChartAvail(Math.floor(w));
+    });
+    ro.observe(el);
+    setChartAvail(Math.max(200, Math.floor(el.clientWidth)));
+    return () => ro.disconnect();
+  }, [tasks.length > 0]);
+  function commit(next: Task[]) {
+    setPast((prev) => [...prev.slice(-24), tasks]);
+    setTasks(next);
+    setIsSample(false);
+  }
+  function undo() {
+    setPast((prev) => {
+      if (!prev.length) return prev;
+      setTasks(prev[prev.length - 1]);
+      setIsSample(false);
+      return prev.slice(0, -1);
+    });
+    setError("");
+    setNote(t("gantt_undone"));
+  }
   const idRef = useRef(1);
   const nextId = () => `task-${idRef.current++}`;
   const nameInput = useRef<HTMLInputElement>(null);
@@ -66,8 +100,9 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
   const range = useMemo(() => chartRange(tasks), [tasks]);
   const summary = useMemo(() => scheduleSummary(tasks), [tasks]);
   const totalDays = Math.max(1, range.end - range.start + 1);
-  const pxPerDay = scale === "day" ? 36 : scale === "week" ? 14 : 6;
-  const chartW = Math.max(240, totalDays * pxPerDay + 2);
+  const basePx = scale === "day" ? 40 : scale === "week" ? 16 : 8;
+  const pxPerDay = Math.min(90, Math.max(basePx, (chartAvail - 8) / totalDays));
+  const chartW = Math.max(chartAvail, Math.round(totalDays * pxPerDay) + 2);
   const chartH = Math.max(ROW_H, tasks.length * ROW_H);
   const today = todayNumber();
   const dayOffset = (iso: string) => {
@@ -123,7 +158,7 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
       if (res.error === "bad_end" || res.error === "reversed") endInput.current?.focus();
       return;
     }
-    setTasks(res.tasks);
+    commit(res.tasks);
     setError("");
     setNote(
       res.shifted
@@ -139,25 +174,42 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
   function loadSample(which: "launch" | "roadmap") {
     idRef.current = 100;
     const sample = which === "launch" ? sampleProductLaunch() : sampleRoadmap();
+    setPast((prev) => [...prev.slice(-24), tasks]);
     setTasks(sample);
+    setIsSample(true);
+    setSelectedId(null);
     setError("");
     setNote(t("gantt_loaded_sample"));
     setForm(EMPTY_FORM);
   }
 
   function clearAll() {
+    if (tasks.length) setPast((prev) => [...prev.slice(-24), tasks]);
     setTasks([]);
+    setIsSample(false);
+    setSelectedId(null);
     setError("");
     setNote("");
     setForm(EMPTY_FORM);
   }
 
   function onRemove(id: string) {
-    setTasks((prev) => removeTask(prev, id));
+    commit(removeTask(tasks, id));
   }
 
-  function shiftTask(id: string, delta: number) {
+  const dragSavedRef = useRef(false);
+  function shiftTask(id: string, delta: number, fromDrag = false) {
     if (!delta) return;
+    if (fromDrag) {
+      if (!dragSavedRef.current) {
+        dragSavedRef.current = true;
+        setPast((prev) => [...prev.slice(-24), tasks]);
+        setIsSample(false);
+      }
+    } else {
+      setPast((prev) => [...prev.slice(-24), tasks]);
+      setIsSample(false);
+    }
     setTasks((prev) =>
       prev.map((task) => {
         if (task.id !== id) return task;
@@ -224,7 +276,7 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
     if (delta !== 0) {
       d.moved = true;
       d.x += delta * d.px;
-      shiftTask(d.id, delta);
+      shiftTask(d.id, delta, true);
     }
   }
   function onBarUp(e: React.PointerEvent<SVGGElement>) {
@@ -234,6 +286,7 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
       /* pointer already released */
     }
     dragRef.current = null;
+    dragSavedRef.current = false;
   }
 
   const ticks: { x: number; label: string }[] = [];
@@ -242,13 +295,13 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
     if (scale === "day") {
       const step = Math.ceil(totalDays / maxTicks);
       for (let i = 0; i < totalDays; i += step) {
-        ticks.push({ x: i * pxPerDay + pxPerDay / 2, label: dayToISO(range.start + i).slice(5) });
+        ticks.push({ x: i * pxPerDay + pxPerDay / 2, label: fmtTick(dayToISO(range.start + i)) });
       }
     } else if (scale === "week") {
       const step = Math.max(7, Math.ceil(totalDays / maxTicks / 7) * 7);
       const first = range.start + ((7 - ((range.start % 7) + 7) % 7) % 7);
       for (let day = first; day <= range.end; day += step) {
-        ticks.push({ x: (day - range.start + 0.5) * pxPerDay, label: dayToISO(day).slice(5) });
+        ticks.push({ x: (day - range.start + 0.5) * pxPerDay, label: fmtTick(dayToISO(day)) });
       }
     } else {
       let day = range.start;
@@ -256,7 +309,7 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
       while (day <= range.end && guard++ < 400) {
         const iso = dayToISO(day);
         if (iso.endsWith("-01") || day === range.start) {
-          ticks.push({ x: (day - range.start + 0.5) * pxPerDay, label: iso.slice(0, 7) });
+          ticks.push({ x: (day - range.start + 0.5) * pxPerDay, label: `${MONTHS_SHORT[Number(iso.slice(5, 7)) - 1]} ${iso.slice(2, 4)}` });
           const m = Number(iso.slice(5, 7));
           const y = Number(iso.slice(0, 4));
           day = Math.round(Date.UTC(m === 12 ? y + 1 : y, m === 12 ? 0 : m, 1) / 86_400_000);
@@ -274,7 +327,6 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
       data-capability="gantt-timeline-editor"
       data-operation="edit-timeline"
       data-state={state}
-      data-tool-output=""
     >
       <div className="pt-gantt-top">
         <div className="pt-gantt-examples">
@@ -284,9 +336,14 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
           <button type="button" className="pt-quiet" onClick={() => loadSample("roadmap")} data-tool-action="try-roadmap-sample">
             {t("gantt_example_roadmap")}
           </button>
-          <button type="button" className="pt-quiet" onClick={clearAll} data-tool-action="clear-timeline">
+          <button type="button" className="pt-quiet" onClick={clearAll} data-tool-action="clear-timeline" disabled={!tasks.length && !form.name && !form.start && !form.end}>
             {t("gantt_clear")}
           </button>
+          {past.length ? (
+            <button type="button" className="pt-quiet" onClick={undo} data-tool-action="undo-timeline">
+              {t("gantt_undo")}
+            </button>
+          ) : null}
         </div>
         <div className="pt-seg" role="group" aria-label={t("gantt_scale")}>
           {(["day", "week", "month"] as Scale[]).map((s) => (
@@ -404,6 +461,7 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
             type="submit"
             className="pt-primary"
             data-primary=""
+            data-jtbd-action="add-task"
             aria-disabled={ready ? undefined : "true"}
             onClick={(e) => {
               if (!ready) {
@@ -428,7 +486,7 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
         ) : null}
       </div>
 
-      <div className="pt-gantt-output">
+      <div className="pt-gantt-output" data-tool-output="">
         <div className="pt-gantt-summary" aria-live="polite">
           {tasks.length ? (
             <p>
@@ -442,50 +500,51 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
         </div>
 
         {tasks.length ? (
-          <div className="pt-workbench">
+          <div className="pt-workbench" data-shipsite-sample={isSample ? "true" : undefined}>
             <ul className="pt-rows" aria-label={t("gantt_rows_aria")}>
               {tasks.map((task) => {
                 const days = inclusiveDays(task.start, task.end) ?? 0;
-                const pred = tasks.find((x) => x.id === task.dependsOn);
                 return (
-                  <li key={task.id} className="pt-row" data-task-row="" style={{ height: ROW_H }}>
+                  <li key={task.id} className={`pt-row${selectedId === task.id ? " is-selected pt-row-selected" : ""}`} data-task-row="" style={{ height: ROW_H }}>
                     <div className="pt-row-main">
                       <span className="pt-row-name">
                         {task.milestone ? <span className="pt-diamond" aria-hidden="true" /> : null}
-                        {task.name}
+                        <span className="pt-row-name-text">{task.name}</span>
                       </span>
                       <span className="pt-row-meta">
-                        {task.owner ? <span>{task.owner}</span> : null}
-                        <span>
-                          {task.start} → {task.end}
-                        </span>
-                        <span className="pt-days" data-task-days="">
-                          {formatDuration(days, locale)}
-                        </span>
-                        {task.milestone ? <span>{t("gantt_milestone")}</span> : <span>{task.progress}%</span>}
-                        {pred ? (
-                          <span>
-                            {t("gantt_after")} {pred.name}
-                          </span>
-                        ) : null}
+                        <span>{fmtDayShort(task.start)} – {fmtDayShort(task.end)}</span>
+                        <span className="pt-days" data-task-days="">{formatDuration(days, locale)}</span>
+                        <span>{task.milestone ? t("gantt_milestone") : `${task.progress}%`}</span>
                       </span>
                     </div>
+                    <button
+                      type="button"
+                      className="pt-row-toggle"
+                      aria-pressed={selectedId === task.id ? "true" : "false"}
+                      aria-label={`${selectedId === task.id ? t("gantt_unhighlight") : t("gantt_highlight")} ${task.name}`}
+                      title={selectedId === task.id ? t("gantt_unhighlight") : t("gantt_highlight")}
+                      onClick={() => setSelectedId(selectedId === task.id ? null : task.id)}
+                    >
+                      ◎
+                    </button>
                     <button
                       type="button"
                       className="pt-row-remove"
                       data-tool-action="remove-task"
                       aria-label={`${t("gantt_remove")} ${task.name}`}
+                      title={`${t("gantt_remove")} ${task.name}`}
                       onClick={() => onRemove(task.id)}
                     >
-                      {t("gantt_remove")}
+                      ×
                     </button>
                   </li>
                 );
               })}
             </ul>
-            <div className="pt-chart-scroll">
+            <div className="pt-chart-scroll" ref={chartScrollRef}>
               <svg
                 className="pt-chart"
+                data-scale={scale}
                 width={chartW}
                 height={chartH + 26}
                 viewBox={`0 0 ${chartW} ${chartH + 26}`}
@@ -494,30 +553,56 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
               >
                 <rect x="0" y="0" width={chartW} height={chartH + 26} fill="#0e213b" />
                 {ticks.map((tick, i) => (
-                  <text key={i} x={tick.x} y={16} textAnchor="middle" fontSize="12" fill="#9fb4cf">
-                    {tick.label}
-                  </text>
+                  <g key={i}>
+                    <line x1={tick.x} x2={tick.x} y1="22" y2={chartH + 26} stroke="#1b3355" strokeWidth="1" />
+                    <text x={tick.x} y={15} textAnchor="middle" fontSize="12" fill="#b9cbe3">
+                      {tick.label}
+                    </text>
+                  </g>
                 ))}
                 {tasks.map((task, i) => (
                   <line
                     key={`g-${task.id}`}
                     x1="0"
                     x2={chartW}
-                    y1={26 + i * ROW_H + ROW_H / 2}
-                    y2={26 + i * ROW_H + ROW_H / 2}
-                    stroke="#1b3355"
+                    y1={26 + (i + 1) * ROW_H}
+                    y2={26 + (i + 1) * ROW_H}
+                    stroke="#18304f"
                     strokeWidth="1"
                   />
                 ))}
+                {tasks.map((task) => {
+                  if (!task.dependsOn) return null;
+                  const pred = tasks.find((x) => x.id === task.dependsOn);
+                  const pi = pred ? tasks.indexOf(pred) : -1;
+                  const ti = tasks.indexOf(task);
+                  const pa = pred ? parseDate(pred.end) : null;
+                  const ta = parseDate(task.start);
+                  if (!pred || pi < 0 || pa === null || ta === null) return null;
+                  const x1 = (pa - range.start + 1) * pxPerDay;
+                  const x2 = (ta - range.start) * pxPerDay + 1;
+                  const y1 = 26 + pi * ROW_H + ROW_H / 2;
+                  const y2 = 26 + ti * ROW_H + ROW_H / 2;
+                  const mid = (x1 + x2) / 2;
+                  return (
+                    <path
+                      key={`dep-${task.id}`}
+                      d={x2 > x1 + 6 ? `M ${x1} ${y1} L ${mid} ${y1} L ${mid} ${y2} L ${x2} ${y2}` : `M ${x1} ${y1} L ${x1 + 6} ${y1} L ${x1 + 6} ${y2} L ${x2} ${y2}`}
+                      fill="none"
+                      stroke={selectedId === task.id ? "#e59a23" : "#7d97ba"}
+                      strokeWidth="1.5"
+                    />
+                  );
+                })}
                 {tasks.map((task, i) => {
                   const a = parseDate(task.start);
                   const b = parseDate(task.end);
                   if (a === null || b === null) return null;
                   const x = dayOffset(task.start) * pxPerDay + 1;
-                  const w = Math.max(6, (b - a + 1) * pxPerDay - 2);
+                  const w = Math.max(8, (b - a + 1) * pxPerDay - 2);
                   const cy = 26 + i * ROW_H + ROW_H / 2;
                   if (task.milestone) {
-                    const s = 8;
+                    const s = 9;
                     return (
                       <g
                         key={task.id}
@@ -526,25 +611,17 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
                         role="button"
                         aria-label={`${t("gantt_bar_aria")}: ${task.name}`}
                         style={{ cursor: "grab" }}
+                        onClick={() => setSelectedId(selectedId === task.id ? null : task.id)}
                         onPointerDown={(e) => onBarDown(e, task)}
                         onPointerMove={onBarMove}
                         onPointerUp={onBarUp}
                         onKeyDown={(e) => {
-                          if (e.key === "ArrowLeft") {
-                            e.preventDefault();
-                            shiftTask(task.id, -1);
-                          }
-                          if (e.key === "ArrowRight") {
-                            e.preventDefault();
-                            shiftTask(task.id, 1);
-                          }
+                          if (e.key === "ArrowLeft") { e.preventDefault(); shiftTask(task.id, -1); }
+                          if (e.key === "ArrowRight") { e.preventDefault(); shiftTask(task.id, 1); }
                         }}
                       >
-                        <rect x={x + s - 6} y={cy - 14} width={28} height={28} fill="transparent" />
-                        <path
-                          d={`M ${x + s} ${cy - s} L ${x + s + s} ${cy} L ${x + s} ${cy + s} L ${x + s - s} ${cy} Z`}
-                          fill="#e59a23"
-                        />
+                        <rect x={x - 8} y={cy - 14} width={32} height={28} fill="transparent" />
+                        <path d={`M ${x + s} ${cy - s} L ${x + s + s} ${cy} L ${x + s} ${cy + s} L ${x + s - s} ${cy} Z`} fill="#e59a23" stroke={selectedId === task.id ? "#ffffff" : "none"} strokeWidth="2" />
                       </g>
                     );
                   }
@@ -557,36 +634,26 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
                       role="button"
                       aria-label={`${t("gantt_bar_aria")}: ${task.name}`}
                       style={{ cursor: "grab" }}
+                      onClick={() => setSelectedId(selectedId === task.id ? null : task.id)}
                       onPointerDown={(e) => onBarDown(e, task)}
                       onPointerMove={onBarMove}
                       onPointerUp={onBarUp}
                       onKeyDown={(e) => {
-                        if (e.key === "ArrowLeft") {
-                          e.preventDefault();
-                          shiftTask(task.id, -1);
-                        }
-                        if (e.key === "ArrowRight") {
-                          e.preventDefault();
-                          shiftTask(task.id, 1);
-                        }
+                        if (e.key === "ArrowLeft") { e.preventDefault(); shiftTask(task.id, -1); }
+                        if (e.key === "ArrowRight") { e.preventDefault(); shiftTask(task.id, 1); }
                       }}
                     >
-                      <rect x={x} y={cy - 10} width={w} height={20} rx={4} fill="#cfe0f5" />
-                      {doneW > 0 ? <rect x={x} y={cy - 10} width={doneW} height={20} rx={4} fill="#5b9bd8" /> : null}
+                      <rect x={x} y={cy - 11} width={w} height={22} rx={4} fill={selectedId === task.id ? "#ffffff" : "#d7e6f8"} stroke={selectedId === task.id ? "#e59a23" : "none"} strokeWidth="2" />
+                      {doneW > 0 ? <rect x={x} y={cy - 11} width={doneW} height={22} rx={4} fill="#5b9bd8" /> : null}
+                      {w >= 46 ? <text x={x + 8} y={cy + 4} fontSize="11" fontWeight="600" fill="#0e213b">{task.progress}%</text> : null}
                     </g>
                   );
                 })}
-                {today >= range.start && today <= range.end ? (
-                  <line
-                    data-today-line=""
-                    x1={(today - range.start + 0.5) * pxPerDay}
-                    x2={(today - range.start + 0.5) * pxPerDay}
-                    y1="20"
-                    y2={chartH + 26}
-                    stroke="#ff7a45"
-                    strokeWidth="2"
-                  />
-                ) : null}
+                {(() => {
+                  const rawX = (today - range.start + 0.5) * pxPerDay;
+                  const tx = Math.max(4, Math.min(chartW - 4, rawX));
+                  return <line data-today-line="" x1={tx} x2={tx} y1="20" y2={chartH + 26} stroke="#f0563d" strokeWidth="2" />;
+                })()}
               </svg>
             </div>
           </div>

@@ -37,7 +37,7 @@ export default function HomePage(props: {
           const tone = idx % 2 === 1 ? " pt-section-alt" : "";
           const s = section as Record<string, unknown> & { id: string; title: string };
           return (
-            <section key={s.id} id={s.id} className={`pt-section${tone}`} aria-labelledby={`h-${s.id}`}>
+            <section key={s.id} id={s.id} className={`pt-section${tone}`} aria-labelledby={`h-${s.id}`} data-shipsite-sample={s.id === "worked-example" ? "" : undefined}>
               <div className={`pt-section-inner ${s.id === "worked-example" || s.id === "date-and-dependency-rules" ? "pt-split" : ""}`}>
                 <div className="pt-section-head">
                   <h2 id={`h-${s.id}`}>{s.title}</h2>
@@ -46,31 +46,29 @@ export default function HomePage(props: {
                   <SectionExtra section={section as never} />
                 </div>
               </div>
-              {s.id === "before-you-present" && faq.length ? (
-                <div className="pt-section-inner pt-faq-block" id="faq" aria-labelledby="faq-title">
-                  <div className="pt-section-head">
-                    <h2 id="faq-title">Questions about timelines and exports</h2>
-                  </div>
-                  <div className="pt-faq">
-                    {faq.map((item) => (
-                      <details key={item.question} className="pt-faq-item">
-                        <summary>{item.question}</summary>
-                        <p>{inline(item.answer)}</p>
-                      </details>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              {s.id === "start-your-timeline" || idx === sections.length - 1 ? (
-                <div className="pt-section-inner pt-end-cta">
-                  <a className="pt-primary pt-cta-link" href={s.id === "start-your-timeline" ? "#gantt-tool" : primaryCta.href}>
-                    {primaryCta.label}
-                  </a>
-                </div>
-              ) : null}
             </section>
           );
         })}
+        {faq.length ? (
+          <section className="pt-section pt-faq-section" id="faq" aria-labelledby="faq-title">
+            <div className="pt-section-inner pt-faq-block">
+              <div className="pt-section-head">
+                <h2 id="faq-title">Questions about timelines and exports</h2>
+              </div>
+              <div className="pt-faq">
+                {faq.map((item) => (
+                  <details key={item.question} className="pt-faq-item">
+                    <summary>{item.question}</summary>
+                    <p>{inline(item.answer)}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+            <div className="pt-section-inner pt-end-cta">
+              <a className="pt-primary pt-cta-link" href="#gantt-tool">{primaryCta.label}</a>
+            </div>
+          </section>
+        ) : null}
       </main>
       <SiteFooter config={cfg} />
     </>
