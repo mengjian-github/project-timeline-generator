@@ -129,6 +129,32 @@
       "lastModified": "2026-12-29"
     },
     {
+      "path": "/finish-to-start-dependencies/",
+      "contentKey": "finish-to-start-dependencies",
+      "title": "Finish-to-Start Dependency Guide: Rules, Examples and Dates",
+      "description": "Learn how a finish-to-start dependency moves a task to the day after its predecessor ends, with launch and website redesign examples in calendar days.",
+      "index": true,
+      "canonical": "/finish-to-start-dependencies/",
+      "navLabel": "Finish-to-Start Guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/finish-to-start-dependencies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Project Timeline Generator Cookie Policy",
@@ -1103,6 +1129,10 @@
         {
           "label": "Timeline Generator",
           "href": "/"
+        },
+        {
+          "label": "Finish-to-Start Guide",
+          "href": "/finish-to-start-dependencies/"
         }
       ]
     },

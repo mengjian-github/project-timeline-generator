@@ -150,7 +150,7 @@
     {
       "id": "date-and-dependency-rules",
       "title": "How dates and dependencies are counted",
-      "body": "Durations are counted in calendar days, inclusive, in your own local dates. The start day and the end day both count, so a task is never a day shorter than the calendar says.",
+      "body": "Durations are counted in calendar days, inclusive, in your own local dates. The start day and the end day both count, so a task is never a day shorter than the calendar says. For the default link where one task starts only after another ends, read our guide to [finish-to-start dependencies](/finish-to-start-dependencies/).",
       "items": [
         {
           "title": "A same-day task is one day",

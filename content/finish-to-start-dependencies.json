@@ -1,0 +1,194 @@
+{
+  "title": "Finish-to-Start Dependency Guide: Rules, Examples and Dates",
+  "description": "Learn how a finish-to-start dependency moves a task to the day after its predecessor ends, with launch and website redesign examples in calendar days.",
+  "h1": "Finish-to-Start Dependency Rules for Real Project Dates",
+  "heroText": "Finish to start dependencies are the most common link in a project plan: one task cannot start until another has finished. Use this guide to read their dates and build clear chains in the [project timeline generator](/).",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try a sample timeline",
+      "href": "/#gantt-tool",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-finish-to-start-dependency",
+      "title": "What a finish-to-start dependency means",
+      "body": "A finish-to-start dependency means task B cannot begin until task A is complete. When you plan with finish to start dependencies, the successor's earliest start date is the calendar day immediately after the predecessor's end date, never the same day. This finish-to-start relationship gives each handoff a clean boundary, so a reviewer never receives half-finished work.",
+      "items": [
+        {
+          "title": "Predecessor",
+          "body": "The earlier task that must finish first. Its end date sets the earliest possible start for every task that waits on it."
+        },
+        {
+          "title": "Successor",
+          "body": "The dependent task that waits for that finish. Its start moves whenever the predecessor's end date moves later or earlier."
+        },
+        {
+          "title": "Inclusive calendar days",
+          "body": "Durations include both endpoints. A task from Monday 2 March to Friday 6 March 2026 spans five inclusive days, counting both dates."
+        }
+      ]
+    },
+    {
+      "id": "compare-dependency-types",
+      "title": "Finish-to-start vs start-to-start and finish-to-finish",
+      "body": "Not every task pair needs to wait for a full finish. Most timelines lean on finish to start dependencies, but two other links solve specific overlaps without forcing you to invent false dates.",
+      "items": [
+        {
+          "title": "Finish-to-start (FS)",
+          "body": "The successor starts the day after the predecessor ends. A page cannot publish until its template build finishes, so this link fits approvals and clean handoffs."
+        },
+        {
+          "title": "Start-to-start (SS)",
+          "body": "The successor starts once the predecessor has started, so both run in parallel. Social promotion can begin on the day a teaser page opens rather than at campaign end."
+        },
+        {
+          "title": "Finish-to-finish (FF)",
+          "body": "The successor finishes when the predecessor finishes, while their start dates differ. Final quality checks can wrap up alongside the end of a release build."
+        }
+      ]
+    },
+    {
+      "id": "product-launch-example",
+      "title": "Product launch example with exact dates",
+      "body": "Consider a compact spring 2026 campaign where two finish to start dependencies connect three tasks. Each duration counts calendar days inclusively, including weekends, and you can test the same chain in this [free timeline tool](/).",
+      "items": [
+        {
+          "title": "Write launch copy: 2 to 6 March 2026",
+          "body": "This first task runs Monday 2 March through Friday 6 March 2026, which is 5 calendar days inclusive: 2, 3, 4, 5 and 6 March."
+        },
+        {
+          "title": "Review claims and assets: 7 to 11 March 2026",
+          "body": "Review depends on the copy draft, so it starts Saturday 7 March 2026, the day after the draft ends, and runs 5 inclusive days through Wednesday 11 March."
+        },
+        {
+          "title": "Publish launch page: 12 March 2026",
+          "body": "Publishing waits for review and starts Thursday 12 March 2026, the day after review ends. Set for that single day, it spans 1 inclusive calendar day."
+        },
+        {
+          "title": "If the draft slips by three days",
+          "body": "Move the copy draft's end to Monday 9 March 2026 (an 8-day span) and review moves to start Tuesday 10 March 2026, shifting publishing past review's new end."
+        }
+      ]
+    },
+    {
+      "id": "website-redesign-example",
+      "title": "Website redesign example across months",
+      "body": "A website redesign shows how finish-to-start links behave across month boundaries and longer durations. In this plan every phase counts calendar days, and every successor starts strictly after its predecessor ends.",
+      "items": [
+        {
+          "title": "Wireframes and layouts: 1 to 14 April 2026",
+          "body": "Wednesday 1 April through Tuesday 14 April 2026 covers 14 calendar days inclusive, counted directly from 1 to 14 April with no lost final day."
+        },
+        {
+          "title": "Build page templates: 15 to 28 April 2026",
+          "body": "The build starts Wednesday 15 April 2026, one day after wireframes end. From 15 to 28 April inclusive is 28 minus 15 plus 1, which is 14 days."
+        },
+        {
+          "title": "Content migration and checks: 29 April to 12 May 2026",
+          "body": "This successor starts Wednesday 29 April 2026 and ends Tuesday 12 May. April gives 2 days (29 and 30 April) and May gives 12 days (1 to 12 May), totaling 14 inclusive days."
+        },
+        {
+          "title": "What a three-day slip does",
+          "body": "If the build end moves from Tuesday 28 April to Friday 1 May 2026, its span grows from 14 to 17 calendar days. The next task starts Saturday 2 May 2026 instead of 29 April and ends Friday 15 May 2026, 14 inclusive days later."
+        }
+      ]
+    },
+    {
+      "id": "how-the-tool-shifts-dates",
+      "title": "How the tool shifts a dependent task",
+      "body": "The timeline tool applies finish to start dependencies by setting a dependent task's start to the calendar day after its predecessor's end. Open the [timeline generator on the home page](/) and attach a predecessor to watch the shift.",
+      "steps": [
+        {
+          "title": "Add both tasks",
+          "body": "Enter a task name, owner, start date and end date for each row. Both dates count toward the inclusive duration."
+        },
+        {
+          "title": "Attach the predecessor",
+          "body": "Pick the earlier task as the dependency on the row that must wait, recording the link from its end to the successor's start."
+        },
+        {
+          "title": "Check the shifted start",
+          "body": "The dependent row's start moves to the day after the predecessor's end. A predecessor ending 8 April releases its successor on 9 April."
+        },
+        {
+          "title": "Move the predecessor later",
+          "body": "Edit the predecessor's end date and the dependent task follows to preserve the handoff, updating the chart and CSV export together."
+        }
+      ]
+    },
+    {
+      "id": "cycle-prevention",
+      "title": "How cycle prevention protects a schedule",
+      "body": "A cycle appears when links loop back so a task indirectly waits on itself, such as A depending on B while B also depends on A. No calendar can satisfy that loop, because each task would need to start after its own finish.",
+      "items": [
+        {
+          "title": "Refuse the closing link",
+          "body": "The tool rejects a dependency that would close a loop. Instead of freezing or inventing impossible dates, it keeps your valid links in place."
+        },
+        {
+          "title": "Trace long chains",
+          "body": "Cycles can hide across four or five rows, not just two. Follow each link backward from a task and check that you never return to the same row."
+        },
+        {
+          "title": "Keep one clear direction",
+          "body": "When a link is refused, decide which task delivers real output first. Split an overlapping task into two smaller rows rather than looping links."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes with finish-to-start links",
+      "body": "Most schedule confusion comes from a few small linking habits. Reviewing finish to start dependencies before you export a chart catches them while dates are still easy to adjust.",
+      "items": [
+        {
+          "title": "Reusing the predecessor's end date as a start",
+          "body": "Starting a successor on the same day its predecessor ends double-books that date. The tool releases the successor on the following calendar day."
+        },
+        {
+          "title": "Linking every row to every other row",
+          "body": "Attaching three unrelated predecessors makes a task wait for the latest one. Link only the task whose actual output the successor needs."
+        },
+        {
+          "title": "Using links to hide weak durations",
+          "body": "If a task's dates are unrealistic, a link only passes the error downstream. Set believable inclusive day counts first, then attach dependencies."
+        },
+        {
+          "title": "Expecting weekends to disappear",
+          "body": "The tool counts calendar days rather than business days, so a Friday-to-Monday span lasts four days and weekend dates still count."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between a finish-to-start link and a lag?",
+      "answer": "A finish-to-start link moves a successor to the day after its predecessor ends. Extra waiting days are a lag, which you model here by setting the successor's start date further ahead."
+    },
+    {
+      "question": "Can a dependent task start on the same day its predecessor ends?",
+      "answer": "No. A predecessor ending Tuesday 8 April 2026 releases its successor on Wednesday 9 April 2026, because each task counts its own inclusive start and end dates."
+    },
+    {
+      "question": "Does the tool skip weekends when shifting a linked task?",
+      "answer": "No, it counts calendar days, so weekends are included in durations and handoffs. A task ending Friday 6 March 2026 releases its successor on Saturday 7 March 2026."
+    },
+    {
+      "question": "What happens when a predecessor finishes earlier than planned?",
+      "answer": "Moving a predecessor's end date earlier lets you pull the dependent task's start earlier as well. Review downstream rows after any pull-forward so the whole chain matches real delivery dates."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Finish-to-Start Dependency Guide: Rules, Examples and Dates",
+    "url": "https://projecttimelinegenerator.com/finish-to-start-dependencies/",
+    "inLanguage": "en"
+  }
+}
