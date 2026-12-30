@@ -1138,6 +1138,8 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-Q6KEKLS0PN",
+    "clarity": "100wsmuvbhm",
+    "gtm": "GTM-P9Z9QRQH",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "projecttimelinegenerator.com"
