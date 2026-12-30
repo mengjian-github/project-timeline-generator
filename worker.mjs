@@ -278,9 +278,9 @@ async function handleEventsPost(request, env) {
       const now = new Date().toISOString();
       for (const item of list.slice(0, 50)) {
         if (!item || typeof item.name !== "string" || !item.name) continue;
-        const bytes = new Uint8Array(12);
+        const bytes = new Uint8Array(8);
         crypto.getRandomValues(bytes);
-        const id = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        const id = `evt_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
         const path = typeof item.path === "string" ? item.path.slice(0, 200) : null;
         const sid = typeof item.sid === "string" && item.sid ? item.sid.slice(0, 64) : null;
         const props = JSON.stringify(item.props && typeof item.props === "object" ? item.props : {});

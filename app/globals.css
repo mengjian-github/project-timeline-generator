@@ -471,7 +471,7 @@ a:hover { color: var(--pt-accent-hover); }
 .pt-short-answer {
   font-size: 19px;
   line-height: 1.6;
-  max-width: 86ch;
+  max-width: 62ch;
   margin: 0 auto;
   text-align: center;
   color: var(--pt-text);
@@ -486,7 +486,7 @@ main > .pt-section { grid-column: full; }
 .pt-section-head h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; margin: 0 0 22px; letter-spacing: -0.01em; }
 .pt-split .pt-section-head h2 { margin: 0; position: sticky; top: 88px; }
 .pt-section-body { max-width: 88ch; }
-.pt-section-body p, .pt-prose p { font-size: 16px; line-height: 1.7; margin: 0 0 18px; color: var(--pt-text); }
+.pt-section-body p, .pt-prose p { font-size: 16px; line-height: 1.7; margin: 0 0 18px; color: var(--pt-text); max-width: 62ch; }
 .pt-section-body a, .pt-prose a, .pt-short-answer a, .pt-note a, .pt-doc-body a { text-decoration: underline; text-underline-offset: 2px; }
 .pt-section-body ul, .pt-section-body ol, .pt-prose ul, .pt-prose ol { margin: 0 0 20px; padding-left: 24px; font-size: 16px; line-height: 1.7; }
 .pt-section-body li, .pt-prose li { margin-bottom: 12px; padding-left: 4px; }
@@ -513,12 +513,12 @@ table tbody tr:nth-child(even) td { background: #f3f7fc; }
 .pt-faq-item[open] summary::after { content: "−"; }
 .pt-faq-item summary:hover { color: var(--pt-accent); }
 .pt-faq-item summary:focus-visible { outline: 2px solid var(--pt-accent); outline-offset: 3px; border-radius: 4px; }
-.pt-faq-item p { margin: 0 0 16px; font-size: 16px; line-height: 1.7; max-width: 84ch; }
+.pt-faq-item p { margin: 0 0 16px; font-size: 16px; line-height: 1.7; max-width: 62ch; }
 .pt-end-cta { margin-top: 8px; }
 
 /* ---------- Inner documents ---------- */
 .pt-doc-h1 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 16px; }
-.pt-doc-lead { font-size: 18px; line-height: 1.65; max-width: 76ch; margin: 0 0 22px; color: var(--pt-text); }
+.pt-doc-lead { font-size: 18px; line-height: 1.65; max-width: 62ch; margin: 0 0 22px; color: var(--pt-text); }
 .pt-doc-hero { background: var(--pt-surface); padding: 52px 0 40px; }
 .pt-doc-hero-inner, .pt-doc-layout { max-width: var(--pt-max); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 .pt-doc-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
