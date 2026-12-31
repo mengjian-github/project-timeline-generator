@@ -26,16 +26,16 @@
           "body": "Each row takes a task name, a task owner, a start date and an end date. Task progress is a percentage you set yourself, so a half-finished task reads as half-finished on the chart."
         },
         {
-          "title": "Mark the milestones",
-          "body": "A milestone is a date with no duration: the launch day, the sign-off, the handover. It sits on the line as its own marker, so the dates that matter are not buried among the bars."
+          "title": "Mark a milestone",
+          "body": "Use one date for a release or sign-off. Look for its marker in the chart and a yes in the Milestone column of the CSV. The file counts the date as one day."
         },
         {
-          "title": "Link what has to wait",
-          "body": "Finish-to-start dependencies say the next task cannot begin before the one before it ends. The link is drawn between the two rows, so the order of the work is visible without reading a single date."
+          "title": "Check what has to wait",
+          "body": "Enter the earlier task name in Depends on. Check the dates on both sides of that link after any change. Moving the earlier bar can leave the other task starting too soon."
         },
         {
-          "title": "Move dates by hand or by pointer",
-          "body": "Drag a bar and the task moves with it. If you would rather type, or you are working on a phone, the dates can be set from the keyboard or by touch."
+          "title": "Move a bar",
+          "body": "Drag the bar to move its dates. Look at the start and end dates beside the task afterwards. Use Undo if the new dates leave a conflict."
         },
         {
           "title": "Choose the scale",
@@ -49,35 +49,31 @@
     },
     {
       "id": "worked-example",
-      "title": "A four-row plan, counted",
-      "body": "Here is a small plan built in the project timeline generator, with the figures the chart produces. Every number below follows from counting both the start day and the end day.",
+      "title": "Check the day count with two linked tasks",
+      "body": "The project timeline generator counts both the start date and the end date. A task that starts on Monday and ends on Wednesday spans three days. You can check the count and the effect of a move in a blank plan.",
       "items": [
         {
-          "title": "Discovery, 1 to 10 April 2026",
-          "body": "Ten calendar days, both ends counted, owned by one person and still at zero progress."
+          "title": "Enter the first row",
+          "body": "Name the task Check dates. Set the start to January 4, 2027 and the end to January 6. The row reads 3 days. The number of days in the chart summary includes space around the tasks, so read the duration on the row itself."
         },
         {
-          "title": "Build, 13 April to 8 May 2026",
-          "body": "Twenty-six days, and it cannot begin before discovery has finished, so the two rows are linked finish-to-start."
+          "title": "Add a review",
+          "body": "Enter Review for January 7 through January 8. Type Check dates into Depends on. Export CSV and look at the last column of the Review row. It should contain Check dates."
         },
         {
-          "title": "Move discovery to 14 April 2026",
-          "body": "The preview shows build pushed to 24 April, eleven days later, and asks before anything moves. The link, not the calendar, decides the new dates."
+          "title": "Try a two-day delay",
+          "body": "Drag the first bar until it runs from January 6 through January 8. In our desktop and phone-width checks, Review stayed on January 7 and 8. Its CSV row still named Check dates. The dates now overlap even though the dependency is recorded."
         },
         {
-          "title": "Launch, 11 May 2026",
-          "body": "A milestone with no duration, three days after the build row ends, so the gap before the launch shows on the chart."
-        },
-        {
-          "title": "The same plan, exported",
-          "body": "The CSV repeats the same dates and the same day counts, so a spreadsheet shows what the chart shows."
+          "title": "Recover the original schedule",
+          "body": "Choose Undo straight after the move and export again. In this example the original dates and dependency came back. To keep the delay, allow time for the review after January 8 and check the revised dates in both rows before sharing the plan."
         }
       ]
     },
     {
       "id": "plan-the-work",
       "title": "Laying out a plan that reads",
-      "body": "A timeline is read top to bottom and left to right, so the order of the rows is the order of the story. Three habits make a chart easier to read at a glance.",
+      "body": "Keep related tasks together so a reader can follow the work from the first row to the last. These four habits make a crowded chart easier to read.",
       "items": [
         {
           "title": "Group the rows into phases",
@@ -99,28 +95,28 @@
     },
     {
       "id": "launch-sample",
-      "title": "The launch sample you can edit",
-      "body": "The sample inside this project timeline generator is a product launch plan, not a fixed template: every row, date and link in it can be changed or deleted.",
+      "title": "Choose a product launch or a roadmap",
+      "body": "The project timeline generator offers two starting examples. Try them in a fresh tab if you already have work on the chart. The following checks use the sample values we saw in December 2026. Use the dates shown in your copy if the examples have moved.",
       "items": [
         {
-          "title": "Discovery and scope",
-          "body": "Two weeks of interviews and a written scope, owned by whoever runs the project."
+          "title": "Product launch",
+          "body": "We counted seven rows from Kickoff & scope to Launch, including one milestone. The QA pass row named Build beta as its predecessor but began two days before that build ended. If QA needs a finished build, resolve that overlap before adopting the sample."
         },
         {
-          "title": "Build and review",
-          "body": "The longest block on the chart, with a review milestone at the end of each round so a slip shows up early."
+          "title": "Roadmap",
+          "body": "Choose Try the roadmap example. We saw five rows including one milestone. Discovery interviews led to Site refresh. Pricing model was the predecessor for Launch campaign. Public release depended on Site refresh. The last row is a milestone within the five rows."
         },
         {
-          "title": "Launch day",
-          "body": "A milestone with no duration, placed where the build and the marketing rows both end."
+          "title": "Read the calendar span",
+          "body": "Our roadmap ran from January 1 to February 4, 2027. The PDF heading covered December 28 to February 7, a span of 42 days including the margins. The first and last task dates in the CSV give the actual schedule."
         },
         {
-          "title": "Follow-up",
-          "body": "A short block after the launch for support and the first round of fixes, so the plan does not end on the launch date."
+          "title": "Check the progress figure",
+          "body": "The four ordinary rows showed 80%, 45%, 20% and 0%. Their mean was 36.25%, displayed as 36%. The milestone had its own marker. Counting its zero as another task would give 29%, which does not match that summary."
         },
         {
-          "title": "Owners are placeholders",
-          "body": "The sample names generic owners. Replace them with the people who will do the work before the chart goes into a report."
+          "title": "Try an edit",
+          "body": "For the dates above, add Handoff on February 5 and enter Public release in Depends on. Our chart then showed six tasks and a 29% average. Undo restored the original five rows. Export before and after to compare the two versions."
         }
       ]
     },
@@ -130,20 +126,20 @@
       "body": "In the project timeline generator the same plan reads differently at each scale, and the scale you pick is usually decided by how far away the reader sits.",
       "items": [
         {
-          "title": "Day, for the week you are in",
-          "body": "Day scale names every date, which is what a standup needs when a task is due on Thursday and not on Friday."
+          "title": "Day, for a close look",
+          "body": "Choose Day to see short tasks at a larger scale. The chart can skip date labels even in this view. On our 42-day roadmap, the axis went from December 28 to December 30. December 29 still counted. Read the task row or the CSV for the exact dates."
         },
         {
           "title": "Week, for a project review",
-          "body": "Week scale keeps the bars long enough to read the labels while a whole month still fits across the screen."
+          "body": "Choose Week to follow a handoff across several weeks. In our example the axis marked December 31 and then January 7. Check the end of one task against the start of the next before you agree on a handoff date."
         },
         {
           "title": "Month, for a roadmap",
           "body": "The month view drops the daily detail and shows a quarter as a shape: where the work bunches up and where it thins out."
         },
         {
-          "title": "What the scale never changes",
-          "body": "The dates themselves stay the same in every view. A task that starts on 13 April starts on 13 April at day, week and month scale."
+          "title": "Check a date across views",
+          "body": "Export CSV once in each view. Our roadmap files had exactly the same contents in Day, Week and Month. The Public release milestone kept its February 4 date even when that date had no label on the axis."
         }
       ]
     },
@@ -173,12 +169,12 @@
           "body": "An end date earlier than the start date is blocked instead of being drawn backwards, so a mistyped year cannot quietly move a task into the past."
         },
         {
-          "title": "Cycles are refused",
-          "body": "Dependency cycles are refused: a chain of links that would end up waiting on itself is rejected, so two tasks cannot each be the reason the other starts."
+          "title": "Keep links in one direction",
+          "body": "Before adding a dependency, trace the earlier tasks back to the first one. If your new task is already part of that chain, adding it as a predecessor would create a loop."
         },
         {
-          "title": "A shift is previewed first",
-          "body": "The shift preview lists the rows that would move and by how many days when you change a date other tasks depend on. Nothing moves until you accept it."
+          "title": "Check dates after a move",
+          "body": "The project timeline generator can retain a dependency name even when the dates overlap. Read the start of the second row against the end of the first. If work must wait until the next day, make sure the second start falls after the first finish."
         },
         {
           "title": "Calendar days, not working days",
@@ -192,32 +188,28 @@
     },
     {
       "id": "export-and-privacy",
-      "title": "Export the chart, keep the plan private",
-      "body": "Three exports cover the ways a plan usually leaves a tool: a picture for a slide, a print for a meeting, and a table for a spreadsheet.",
+      "title": "Choose the export that answers your question",
+      "body": "On the editor we tested, the project timeline generator offered Export CSV and Export PDF. Use the table to check exact dates and the PDF to review the shape of the schedule.",
       "items": [
         {
-          "title": "PNG export of the whole chart",
-          "body": "The PNG export covers every row and the full time axis at a size that stays readable in a slide, and it carries no watermark."
+          "title": "Read the PDF",
+          "body": "The roadmap file had one landscape page. It showed each task with its owner, four horizontal bars and a diamond for the release. The milestone line said milestone without printing the date next to it. Look up that date in the CSV."
         },
         {
-          "title": "Print to PDF",
-          "body": "Printing the chart gives the same layout as a PDF, which is the quickest way to put a plan on paper for a status meeting."
+          "title": "Check names before sending",
+          "body": "We saw question marks in place of separators in the PDF, including between some names and owners. Open the actual file first. If a label could be misread, send the CSV as well so the reader has separate columns."
         },
         {
-          "title": "CSV export that spreadsheets open safely",
-          "body": "A task name beginning with =, +, - or @ is written so a spreadsheet shows the text instead of running it. [OWASP describes the risk as CSV injection](https://community.owasp.org/attacks/CSV_Injection)."
+          "title": "Check all eight columns",
+          "body": "The CSV lists Task, Owner, Start date, End date, Days, Progress, Milestone and Depends on. For a milestone with matching dates, expect a day count of one and a yes in the milestone column."
         },
         {
-          "title": "What the CSV holds",
-          "body": "One row per task: name, task owner, start date, end date, duration in days, progress, milestone flag and the tasks it depends on."
+          "title": "Keep a copy of each revision",
+          "body": "A previous download still contains the old dates. Export a new copy after editing and include a revision date in the filename. Compare the row you moved and every task that names it as a predecessor."
         },
         {
-          "title": "Edits make an old export stale",
-          "body": "Change a date after exporting and the chart tells you the file you took is out of date, so an old picture does not slip into a report unnoticed."
-        },
-        {
-          "title": "Nothing is uploaded",
-          "body": "Your tasks, owners and dates stay in this browser tab: no upload, no logging of what you type, no replay. The [privacy policy](/privacy/) and the [cookie notes](/cookies/) say what the page stores."
+          "title": "Share only the intended rows",
+          "body": "Read the task and owner names in both files. Remove sample work or private notes from your plan before preparing a copy for someone outside the project."
         }
       ]
     },
@@ -236,7 +228,7 @@
         },
         {
           "title": "Follow each link",
-          "body": "A link that points at the wrong row pushes the wrong tasks later. Read the chain once, from the first row to the last."
+          "body": "Read the Depends on column in the CSV. For each named predecessor, compare its finish with the start of the row that names it. Highlight the relevant row on the chart to find its position."
         }
       ]
     },
@@ -251,11 +243,11 @@
         },
         {
           "title": "No live link to send",
-          "body": "A client cannot open your chart at a web address. What you send is the exported PNG, the PDF or the CSV."
+          "body": "Share the exported PDF for a visual overview or the CSV for the underlying dates and dependencies. Opening the home page elsewhere will not open your edited plan."
         },
         {
           "title": "No critical path",
-          "body": "Links between tasks are drawn and enforced, but the chart does not work out which chain of tasks decides the end date."
+          "body": "A link records the intended order. The project timeline generator does not calculate which chain of tasks determines the finish. Check for overlapping dates yourself before promising a handover."
         },
         {
           "title": "No import",
@@ -311,27 +303,27 @@
     {
       "id": "troubleshooting",
       "title": "When something is refused",
-      "body": "Four things are refused or get in the way on purpose, and each has a short fix.",
+      "body": "If the schedule looks wrong, start with the affected row, then check its neighbours and the exported dates.",
       "items": [
         {
           "title": "The end date is before the start",
           "body": "The chart will not draw a bar that runs backwards. Check the year first: a date typed in the wrong year is the usual cause."
         },
         {
-          "title": "A dependency will not attach",
-          "body": "The link would make a task wait on itself, so it is refused. Remove the earlier link in the chain and the new one can be added."
+          "title": "A predecessor is missing",
+          "body": "Check the spelling of the earlier task name in Depends on. Give similar tasks distinct names and verify the result in the exported row. A blank last column means the file has no predecessor recorded for that task."
         },
         {
           "title": "A milestone has no bar to stretch",
-          "body": "A milestone is a single date, so it has no length. Give the task a start and an end if it has to last longer than a day."
+          "body": "The milestone is a marker. If a review needs three days, create an ordinary task for the review and use a separate milestone for sign-off."
         },
         {
           "title": "The chart is wider than the screen",
           "body": "A long plan at day scale runs past the edge. Read it at week or month scale, or scroll along the time axis."
         },
         {
-          "title": "A date reads one day off",
-          "body": "The chart uses the local dates of the browser it is open in. A plan typed on a machine in another time zone can read a day off when you open it here."
+          "title": "A date is missing from the axis",
+          "body": "Look for the task name and read its start and end dates. If the axis skips a date, check the Days column in the CSV. For example, a task from February 28 to March 1 in 2028 includes February 29 and takes three calendar days."
         }
       ]
     },
@@ -342,20 +334,20 @@
     },
     {
       "id": "cycle-example",
-      "title": "Why a loop is refused",
-      "body": "A chain of links that returns to its own start has no earliest date: every task in it waits for one that waits for it. A project timeline generator that let such a loop through could never place the first bar, so this chart refuses the link that closes the loop and leaves the other links untouched.",
+      "title": "How to spot a circular dependency",
+      "body": "Suppose Build must finish before Review, and Review must finish before Sign-off. If Build also has to wait for Sign-off, nobody can start. Look for that pattern in the project timeline generator by tracing the names in the last column of the CSV.",
       "items": [
         {
-          "title": "Build, review, sign-off",
-          "body": "Link build to review and review to sign-off, then try to link sign-off back to build. That third link closes the loop, so it is the one turned down."
+          "title": "Trace the names",
+          "body": "Start with Sign-off. Its predecessor should be Review. Look up Review and follow the link back to Build. If Build points back to Sign-off, you have returned to the starting point."
         },
         {
-          "title": "Fix the cause",
-          "body": "Usually two tasks were linked in both directions by accident. Delete the link that runs against the direction the work really flows, then link the later task to the earlier one."
+          "title": "Separate revisions",
+          "body": "A review sometimes sends work back for a second build. Give that revision a new task name and its own dates. This records the second pass without making the original build wait for its own review."
         },
         {
-          "title": "Break it at a decision",
-          "body": "When the work genuinely repeats, cut the chain where a decision is made and start the next task from that point instead of from the task before it."
+          "title": "Check the corrected sequence",
+          "body": "Read the rows forward again. Confirm each handover has enough time, then export the revised plan and check that the dependencies describe the work in the intended order."
         }
       ]
     }
@@ -371,7 +363,7 @@
     },
     {
       "question": "What happens to my plan if I close the tab?",
-      "answer": "Nothing is stored on a server, so nothing can be fetched back later. Keep the exported PNG or CSV if you need the plan again."
+      "answer": "Save a copy before you close the tab. Reloading the page cleared our test plan. Choose Export PDF for a picture of the chart or Export CSV for the task names, dates and dependencies. If you need both, download both files while the plan is open. The editor cannot reopen a CSV as an editable chart."
     },
     {
       "question": "Is there a limit on how many charts I can make?",
@@ -383,7 +375,7 @@
     },
     {
       "question": "Can I use the exported chart in a client report?",
-      "answer": "Yes. The PNG, the PDF and the CSV are yours to put in a slide, a status report or a spreadsheet. The [terms of use](/terms/) cover the site itself."
+      "answer": "Export PDF gives you a chart for a report. Use the CSV alongside it when the reader needs the exact milestone date or the predecessor names. The [terms of use](/terms/) cover the site itself."
     }
   ],
   "schema": {
