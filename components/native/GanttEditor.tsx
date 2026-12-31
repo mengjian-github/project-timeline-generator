@@ -45,6 +45,24 @@ const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct
 function fmtTick(iso: string) { return `${MONTHS_SHORT[Number(iso.slice(5,7))-1]} ${iso.slice(8,10)}`; }
 function fmtDayShort(iso: string) { return fmtTick(iso); }
 
+function fitCanvasText(ctx: CanvasRenderingContext2D, text: string, maxW: number): string {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let out = text;
+  while (out.length > 1 && ctx.measureText(out + "…").width > maxW) out = out.slice(0, -1);
+  return out + "…";
+}
+
+function roundRectPath(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
 type Strings = Record<string, string>;
 
 export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?: string }) {
@@ -262,6 +280,177 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
     }
   }
 
+  function onExportPng() {
+    if (!tasks.length) {
+      setError(t("gantt_err_empty_export"));
+      return;
+    }
+    try {
+      const range = chartRange(tasks);
+      const totalDays = Math.max(1, range.end - range.start + 1);
+      const pad = 24;
+      const colTask = 190;
+      const colOwner = 120;
+      const colStart = 104;
+      const colEnd = 104;
+      const colProgress = 80;
+      const leftW = colTask + colOwner + colStart + colEnd + colProgress;
+      const dayW = Math.max(10, Math.min(22, Math.round(1320 / totalDays)));
+      const chartW = totalDays * dayW;
+      const width = pad * 2 + leftW + chartW;
+      const headH = 56;
+      const headerRowH = 44;
+      const rowH = 34;
+      const height = pad + headH + headerRowH + tasks.length * rowH + pad;
+      const pixelRatio = 2;
+      const canvas = document.createElement("canvas");
+      canvas.width = width * pixelRatio;
+      canvas.height = height * pixelRatio;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("canvas unavailable");
+      ctx.scale(pixelRatio, pixelRatio);
+      const sans = "system-ui, -apple-system, Segoe UI, Roboto, sans-serif";
+      ctx.textBaseline = "middle";
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = "#0e213b";
+      ctx.font = `700 20px ${sans}`;
+      ctx.fillText(t("gantt_pdf_title"), pad, pad + 12);
+
+      const top = pad + headH;
+      const axisX = pad + leftW;
+      ctx.fillStyle = "#0e213b";
+      ctx.fillRect(pad, top, leftW + chartW, headerRowH);
+
+      ctx.font = `600 12px ${sans}`;
+      ctx.fillStyle = "#ffffff";
+      const headers: Array<[string, number, number]> = [
+        [t("gantt_task"), 0, colTask],
+        [t("gantt_owner"), colTask, colOwner],
+        [t("gantt_start"), colTask + colOwner, colStart],
+        [t("gantt_end"), colTask + colOwner + colStart, colEnd],
+        [t("gantt_progress"), colTask + colOwner + colStart + colEnd, colProgress],
+      ];
+      for (const [label, dx, w] of headers) {
+        ctx.fillText(fitCanvasText(ctx, label, w - 14), pad + dx + 8, top + headerRowH / 2);
+      }
+      const tickStep = Math.max(1, Math.ceil(totalDays / Math.max(2, Math.floor(chartW / 64))));
+      for (let i = 0; i < totalDays; i += tickStep) {
+        const x = axisX + i * dayW;
+        ctx.fillStyle = "#b9cbe3";
+        ctx.fillRect(x, top + 8, 1, headerRowH - 16);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `600 11px ${sans}`;
+        ctx.fillText(fmtDayShort(dayToISO(range.start + i)), x + 4, top + headerRowH / 2);
+      }
+
+      const taskIndex = new Map(tasks.map((task, index) => [task.id, index]));
+      const rowTop = top + headerRowH;
+      tasks.forEach((task, index) => {
+        const y = rowTop + index * rowH;
+        const cy = y + rowH / 2;
+        if (index % 2 === 1) {
+          ctx.fillStyle = "#f4f8fd";
+          ctx.fillRect(pad, y, leftW + chartW, rowH);
+        }
+        ctx.fillStyle = "#0e213b";
+        ctx.font = `600 12px ${sans}`;
+        ctx.fillText(fitCanvasText(ctx, task.name, colTask - 14), pad + 8, cy);
+        ctx.font = `400 12px ${sans}`;
+        ctx.fillStyle = "#33465f";
+        ctx.fillText(fitCanvasText(ctx, task.owner || "-", colOwner - 14), pad + colTask + 8, cy);
+        ctx.fillText(fitCanvasText(ctx, task.start, colStart - 14), pad + colTask + colOwner + 8, cy);
+        ctx.fillText(fitCanvasText(ctx, task.end, colEnd - 14), pad + colTask + colOwner + colStart + 8, cy);
+        ctx.fillText(
+          task.milestone ? "-" : `${task.progress}%`,
+          pad + colTask + colOwner + colStart + colEnd + 8,
+          cy,
+        );
+
+        const a = parseDate(task.start);
+        const b = parseDate(task.end);
+        if (a === null || b === null) return;
+        const x = axisX + (a - range.start) * dayW;
+        if (task.milestone) {
+          const cx = x + dayW / 2;
+          const s = 8;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - s);
+          ctx.lineTo(cx + s, cy);
+          ctx.lineTo(cx, cy + s);
+          ctx.lineTo(cx - s, cy);
+          ctx.closePath();
+          ctx.fillStyle = "#e59a23";
+          ctx.fill();
+        } else {
+          const w = Math.max(dayW, (b - a + 1) * dayW);
+          ctx.fillStyle = "#d7e6f8";
+          roundRectPath(ctx, x, cy - 9, w, 18, 4);
+          ctx.fill();
+          const doneW = Math.min(w, (w * task.progress) / 100);
+          if (doneW > 0) {
+            ctx.fillStyle = "#5b9bd8";
+            roundRectPath(ctx, x, cy - 9, doneW, 18, 4);
+            ctx.fill();
+          }
+          if (w >= 46) {
+            ctx.fillStyle = "#0e213b";
+            ctx.font = `600 11px ${sans}`;
+            ctx.fillText(`${task.progress}%`, x + 8, cy);
+          }
+        }
+
+        const pred = task.dependsOn ? tasks.find((candidate) => candidate.id === task.dependsOn) : undefined;
+        if (pred) {
+          const pa = parseDate(pred.start);
+          const pb = parseDate(pred.end);
+          const predIndex = taskIndex.get(pred.id);
+          if (pa !== null && pb !== null && predIndex !== undefined) {
+            const predX = pred.milestone
+              ? axisX + (pa - range.start) * dayW + dayW / 2
+              : axisX + (pb - range.start + 1) * dayW;
+            const predY = rowTop + predIndex * rowH + rowH / 2;
+            const targetX = task.milestone ? x + dayW / 2 - 9 : x;
+            const midX = predX + 6;
+            ctx.strokeStyle = "#7d97ba";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(predX, predY);
+            ctx.lineTo(midX, predY);
+            ctx.lineTo(midX, cy);
+            ctx.lineTo(targetX, cy);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(targetX, cy);
+            ctx.lineTo(targetX - 5, cy - 4);
+            ctx.lineTo(targetX - 5, cy + 4);
+            ctx.closePath();
+            ctx.fillStyle = "#7d97ba";
+            ctx.fill();
+          }
+        }
+      });
+
+      ctx.strokeStyle = "#d4e0ef";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(pad + 0.5, top + 0.5, leftW + chartW, headerRowH + tasks.length * rowH);
+
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setError(t("gantt_err_export"));
+          return;
+        }
+        download("project-timeline.png", blob);
+        setError("");
+        setNote(t("gantt_exported"));
+      }, "image/png");
+    } catch {
+      setError(t("gantt_err_export"));
+    }
+  }
+
   // ---- drag / keyboard move on a bar ----
   const dragRef = useRef<{ id: string; x: number; px: number; moved: boolean } | null>(null);
 
@@ -345,21 +534,24 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
             </button>
           ) : null}
         </div>
-        <div className="pt-seg" role="group" aria-label={t("gantt_scale")}>
+        <fieldset className="pt-seg" aria-label={t("gantt_scale")}>
           {(["day", "week", "month"] as Scale[]).map((s) => (
-            <button
-              key={s}
-              type="button"
-              data-tool-input="scale"
-              data-scale={s}
-              aria-pressed={scale === s ? "true" : "false"}
-              className="pt-seg-btn"
-              onClick={() => setScale(s)}
-            >
-              {s === "day" ? t("gantt_day") : s === "week" ? t("gantt_week") : t("gantt_month")}
-            </button>
+            <label key={s} className="pt-seg-btn" data-selected={scale === s ? "true" : undefined}>
+              <input
+                className="pt-seg-input"
+                type="radio"
+                name="pt-scale"
+                value={s}
+                data-tool-input="scale"
+                data-scale={s}
+                aria-pressed={scale === s ? "true" : "false"}
+                checked={scale === s}
+                onChange={() => setScale(s)}
+              />
+              <span>{s === "day" ? t("gantt_day") : s === "week" ? t("gantt_week") : t("gantt_month")}</span>
+            </label>
           ))}
-        </div>
+        </fieldset>
       </div>
 
       <form className="pt-gantt-form" onSubmit={onAdd} noValidate>
@@ -677,6 +869,15 @@ export function GanttEditor({ strings, lang = "en" }: { strings: Strings; lang?:
             onClick={onExportPdf}
           >
             {t("gantt_export_pdf")}
+          </button>
+          <button
+            type="button"
+            className="pt-secondary"
+            data-tool-action="export-png"
+            aria-disabled={tasks.length ? undefined : "true"}
+            onClick={onExportPng}
+          >
+            {t("gantt_export_png")}
           </button>
         </div>
       </div>

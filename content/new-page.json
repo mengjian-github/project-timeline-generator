@@ -1,0 +1,214 @@
+{
+  "title": "How Project Timeline Dates Are Calculated: Inclusive Days",
+  "description": "See how a project timeline date calculation counts both endpoints, why a finish-to-start handover is the next day, and how a reschedule moves later tasks, with a worked 4–6 January 2027 example.",
+  "h1": "How Project Timeline Dates Are Calculated: Inclusive Days and Next-Day Handoffs",
+  "hint": "Enter any two dates below: both endpoints count, so the result is the inclusive calendar day count.",
+  "heroText": "A project timeline date calculation turns two calendar dates into a number of days, then links tasks so each successor starts after its predecessor finishes. The rules are short: count both endpoints, hand over on the next day, keep milestones at one day, and carry the shift through the chain. Check each step with the calculator below, then repeat the same dates in the timeline tool.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/#gantt-tool",
+      "primary": true
+    },
+    {
+      "label": "Read the finish-to-start rules",
+      "href": "/finish-to-start-dependencies/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-count-must-get-right",
+      "title": "What a timeline date calculation must get right",
+      "body": "Most disagreements about a schedule are not about estimates. They are about arithmetic: whether the last day is counted, whether two linked tasks may share a date, and how far a change travels. A timeline date calculation that answers those three questions the same way every time is one two people can check against each other. The rules below are the ones the timeline tool applies on every row, in the summary line and on the exported chart, so a number you work out on paper is the number the page shows.",
+      "items": [
+        {
+          "title": "Calendar days, not clock time",
+          "body": "Every date is a calendar day written as YYYY-MM-DD. There is no start hour and no end hour, so a task that starts and finishes on the same date still occupies that date. This is what makes a calendar day count reproducible: two people in different time zones count the same dates the same way."
+        },
+        {
+          "title": "Both endpoints count",
+          "body": "The start date and the end date are both working days of the task. A task that begins on Monday 4 January 2027 and ends on Wednesday 6 January 2027 spans Monday, Tuesday and Wednesday: three days, not two."
+        },
+        {
+          "title": "Handover on the next day",
+          "body": "A finish-to-start link means the successor may begin only after the predecessor ends. Because the predecessor's end date is already fully used, the successor's earliest start is the day after that end date. Sharing the end date would count one day twice, once for the work finishing and once for the work starting."
+        },
+        {
+          "title": "One milestone, one day",
+          "body": "A milestone is a marker, not a stretch of work. It carries a single date, so the start and the end fall on the same day and it counts as one calendar day, never zero and never two."
+        }
+      ]
+    },
+    {
+      "id": "inclusive-day-count",
+      "title": "Inclusive day count: both endpoints count",
+      "body": "The formula for an inclusive calendar day count is simple: days = end date − start date + 1. Subtract the two dates to get the nights, or the distance between them, then add one to put the first day back. A task from 4 January 2027 to 6 January 2027 has a distance of two days and an inclusive count of three.",
+      "items": [
+        {
+          "title": "Same day, one day",
+          "body": "When start and end are the same date the distance is zero, so the inclusive count is one day. This covers one-day tasks and every milestone."
+        },
+        {
+          "title": "Leap day included",
+          "body": "Because the count is calendar days, February 29 is counted whenever it falls inside the range. From 28 February 2028 to 1 March 2028 the count is three days: the 28th, the 29th and the 1st. The same pair of dates in 2027, a common year, would be two days."
+        },
+        {
+          "title": "Whole dates only",
+          "body": "Partial days are not expressed. If work starts in the afternoon of 4 January and finishes at lunchtime on 6 January, the timeline still records 4 January and 6 January, and the count is three days. If that is too coarse for your plan, agree on a convention before you plot, such as counting the first partial day as a full day."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: 4–6 January 2027 in a blank plan",
+      "body": "Take a blank plan and build the smallest timeline that exercises every rule. Start with one task, Kickoff, running from Monday 4 January 2027 to Wednesday 6 January 2027.",
+      "table": {
+        "columns": [
+          "Date",
+          "Day in task",
+          "Running inclusive count"
+        ],
+        "rows": [
+          [
+            "Monday 4 January 2027",
+            "First day",
+            "1"
+          ],
+          [
+            "Tuesday 5 January 2027",
+            "Second day",
+            "2"
+          ],
+          [
+            "Wednesday 6 January 2027",
+            "Last day",
+            "3"
+          ]
+        ]
+      },
+      "steps": [
+        {
+          "title": "Enter the first task",
+          "body": "Add a task named Kickoff with start 2027-01-04 and end 2027-01-06. The summary under the tool counts three days for the span, which matches the table above: 6 − 4 + 1 = 3."
+        },
+        {
+          "title": "Link a successor",
+          "body": "Add a second task, Review, and type Kickoff as its predecessor. Kickoff ends on 6 January, so Review may start on 7 January 2027. If you type a start date on or before 6 January, the tool moves Review forward to the day after Kickoff ends and keeps the task's length rather than shortening it."
+        },
+        {
+          "title": "Move the predecessor",
+          "body": "Drag Kickoff one day later so it runs from 5 January to 7 January 2027. The inclusive count is still three days because the length did not change, but the handover date is now 8 January 2027. The dependency connector on the chart follows the bar, so you can see at once whether Review's stored dates still sit after the new end date."
+        },
+        {
+          "title": "Add a milestone",
+          "body": "Add Launch as a milestone on 8 January 2027. Its start and end are the same date, it counts as one day, and anything linked to Launch would start on 9 January 2027."
+        }
+      ]
+    },
+    {
+      "id": "what-moves-when-a-date-moves",
+      "title": "What moves when a date moves",
+      "body": "A reschedule is a date change plus the rule that links tasks. When a task's end date moves later by some number of days, its inclusive length moves by the same number of days, and every finish-to-start successor's earliest start moves to the day after the new end date. That single rule explains the whole chain.",
+      "steps": [
+        {
+          "title": "One-day shift of the length",
+          "body": "Kickoff covered 4–6 January 2027, three days. Move it to 5–7 January and it still covers three days: 7 − 5 + 1 = 3. The start moved one day, the end moved one day, and the count stayed the same, which is how you can tell nothing was stretched by accident."
+        },
+        {
+          "title": "The successor's earliest start",
+          "body": "Kickoff now ends on 7 January, so a linked Review cannot start before 8 January. If Review lasts three days, it runs 8–10 January 2027, because 10 − 8 + 1 = 3."
+        },
+        {
+          "title": "The rest of the chain",
+          "body": "A third task linked to Review starts on 11 January. If Kickoff moves two more days to 7–9 January, Review's earliest start becomes 10 January, Review ends on 12 January, and the third task's earliest start becomes 13 January. When each task keeps its own length, the whole chain moves by the same number of days as the original change."
+        },
+        {
+          "title": "What the tool rewrites",
+          "body": "The timeline tool is deliberately conservative about rewriting your data. Adding a new task with a predecessor places it on the day after that predecessor ends, moving the new row if needed. Editing or dragging a task that is already in the plan changes only that task's dates; it does not silently rewrite the dates of tasks that depend on it. The connector on the chart shows the handoff, so you can see when a successor now starts too early and drag it to the new day."
+        }
+      ]
+    },
+    {
+      "id": "milestones-count-as-one-day",
+      "title": "Milestones count as one day",
+      "body": "A milestone marks a single event: a launch, a sign-off, a handover. It has one date, so its start and end are the same day and the inclusive count is one day. Typing an end date into a milestone row does not stretch it; the tool keeps both dates on the start date, because a two-day milestone would contradict what the marker means.",
+      "items": [
+        {
+          "title": "Position on the chart",
+          "body": "On the chart a milestone is drawn as a diamond at its date rather than a bar. The diamond sits inside the same day column as the date it carries, so its width is one day."
+        },
+        {
+          "title": "Progress",
+          "body": "The average progress in the summary line is calculated over tasks only, so a milestone does not pull the average up or down. A milestone still appears in the milestone count."
+        },
+        {
+          "title": "Links into and out of a milestone",
+          "body": "The same next-day rule applies. A task that ends on 7 January hands a milestone an earliest date of 8 January, and a task that depends on a milestone dated 8 January may start on 9 January."
+        },
+        {
+          "title": "Why not zero days",
+          "body": "Counting a milestone as zero days would make it impossible for a later task to start on the day after it without a special case. Counting it as one day keeps every row on the same formula."
+        }
+      ]
+    },
+    {
+      "id": "reproduce-the-count",
+      "title": "Reproduce the count in the timeline tool",
+      "body": "You can check the arithmetic two ways on this page: first with the date calculator at the top, then in the full timeline tool, where the same dates become a bar on a chart and a row in an export. Having two independent readings of the same pair of dates is what makes the result trustworthy.",
+      "steps": [
+        {
+          "title": "Work it out on paper",
+          "body": "Write down 4 January 2027 and 6 January 2027. Subtract the day numbers: 6 − 4 = 2. Add one for the first day: 3 days. Do the same with the predecessor ending 6 January: the next day is 7 January."
+        },
+        {
+          "title": "Check with the calculator above",
+          "body": "Type or pick the same two dates in the date calculator at the top of this page. The inclusive day count should read 3 days, and the handover line should name 7 January 2027. If the numbers differ, one of the dates was entered differently, not the formula."
+        },
+        {
+          "title": "Enter both dates in the timeline tool",
+          "body": "Open the timeline tool and add Kickoff from 2027-01-04 to 2027-01-06, then add Review with Kickoff as its predecessor and start 2027-01-07. The chart draws a three-day bar and a connector from the end of Kickoff to the start of Review."
+        },
+        {
+          "title": "Read the summary and the rows",
+          "body": "The summary line under the tool gives the number of tasks, the number of milestones, the span in days and the average progress. The CSV export lists every row with start, end and the inclusive days for that row, so you can compare each line with your paper count."
+        },
+        {
+          "title": "Check the picture and the PDF",
+          "body": "Export PNG to get the whole task chart as an image with dates, owners, progress, dependencies and milestones, or export PDF for a printable sheet. Both are made in your browser from the rows you typed, so there is no server round trip that could change a number."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits: what the count does not",
+      "body": "The inclusive day count is meant to be checkable by hand, which means it leaves some scheduling ideas out. Knowing what it does not do stops you from reading more into a number than is there.",
+      "items": [
+        {
+          "title": "Working days and weekends",
+          "body": "Saturday and Sunday are counted like any other date. A task running Friday 8 January to Monday 11 January 2027 counts four days, not two. Use the count as calendar duration, and convert to working days separately if your team needs that."
+        },
+        {
+          "title": "Holidays and time off",
+          "body": "No public holiday calendar or leave is applied, for any country. A public holiday inside a range is counted as an ordinary day."
+        },
+        {
+          "title": "Times of day and time zones",
+          "body": "There is no hour or minute in the model and no time zone conversion. Every date is a local calendar date, which is why a date copied from an email in another time zone still means the same day on the chart."
+        },
+        {
+          "title": "Lag, lead and other link types",
+          "body": "Only finish-to-start links are counted, with no delay and no overlap. A handover is always the day after the predecessor ends; there is no field for waiting two extra days between tasks."
+        },
+        {
+          "title": "Automatic rescheduling of existing rows",
+          "body": "Moving a task in the chart changes that task only. Tasks already linked to it keep their stored dates until you move them, so a long shift means dragging each affected row or re-adding it with its predecessor."
+        },
+        {
+          "title": "Buffers and contingency",
+          "body": "The count is the duration you typed. Contingency, risk buffers and effort estimates are not added or modelled, because they are judgements rather than calendar arithmetic."
+        }
+      ]
+    }
+  ],
+  "faq": []
+}

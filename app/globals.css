@@ -358,8 +358,8 @@ a:hover { color: var(--pt-accent-hover); }
   cursor: pointer;
 }
 .pt-seg-btn:hover { background: #d1e0f3; }
-.pt-seg-btn[aria-pressed="true"] { background: var(--pt-accent); color: #fff; }
-.pt-seg-btn[aria-pressed="true"]:hover { background: var(--pt-accent-hover); }
+.pt-seg-btn[data-selected="true"] { background: var(--pt-accent); color: #fff; }
+.pt-seg-btn[data-selected="true"]:hover { background: var(--pt-accent-hover); }
 .pt-seg-btn:focus-visible { outline: 2px solid var(--pt-amber); outline-offset: 1px; }
 
 .pt-fields {
@@ -684,3 +684,27 @@ table tbody tr:nth-child(even) td { background: #f3f7fc; }
   .pt-fields { grid-template-columns: minmax(0, 1fr); }
   .pt-fields .pt-field { grid-column: auto !important; }
 }
+
+/* Scale radio group (native radio inputs) */
+.pt-seg-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.pt-seg-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pt-seg-btn:has(.pt-seg-input:focus-visible) { outline: 2px solid var(--pt-amber); outline-offset: 1px; }
+.pt-seg-btn:has(.pt-seg-input:checked) { background: var(--pt-accent); color: #fff; }
+
+/* Date count check tool on the calculation page */
+.pt-datecount-wrap { margin: 0 0 24px; }
+.pt-datecount-lead { max-width: 70ch; color: var(--pt-text); margin: 0 0 16px; text-wrap: pretty; }
+.pt-datecount-ctas { margin: 0 0 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.pt-doc-hint { max-width: 70ch; margin: 8px 0 0; color: var(--pt-muted); font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.pt-doc-toc-inline { margin: 0 0 24px; }
+.pt-doc-toc-inline ol { margin: 0; padding-left: 20px; }
+.pt-doc-toc-inline li { margin: 4px 0; }
+.pt-prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.55; }
+.pt-prose table th, .pt-prose table td { padding: 8px 10px; border-bottom: 1px solid #d4e0ef; text-align: left; vertical-align: top; }
+.pt-prose table th { background: var(--pt-band); font-weight: 700; }
+.pt-prose h2, .pt-prose h3, .pt-doc-h1, .pt-doc-lead, .pt-doc-hint { text-wrap: balance; }
+.pt-prose p, .pt-prose li { text-wrap: pretty; }
+.pt-datecount .pt-datecount-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pt-datecount-answer { font-family: var(--pt-font-display, var(--pt-font-body)); font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--pt-navy); margin: 0 0 4px; }
+.pt-datecount-hint { margin: 0; color: var(--pt-muted); font-size: 15px; }
+@media (max-width: 480px) { .pt-datecount .pt-datecount-fields { grid-template-columns: minmax(0, 1fr); } }

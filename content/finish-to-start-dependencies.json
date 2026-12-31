@@ -103,7 +103,7 @@
     {
       "id": "how-the-tool-shifts-dates",
       "title": "How the tool shifts a dependent task",
-      "body": "The timeline tool applies finish to start dependencies by setting a dependent task's start to the calendar day after its predecessor's end. Open the [timeline generator on the home page](/) and attach a predecessor to watch the shift.",
+      "body": "The timeline tool applies finish to start dependencies by setting a dependent task's start to the calendar day after its predecessor's end. Open the [timeline generator on the home page](/) and attach a predecessor to watch the shift. You can check the inclusive day count and the next-day handover on any two dates in the guide to [how project timeline dates are calculated](/new-page/).",
       "steps": [
         {
           "title": "Add both tasks",

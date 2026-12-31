@@ -155,6 +155,34 @@
       "lastModified": "2026-12-30"
     },
     {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "title": "How Project Timeline Dates Are Calculated: Inclusive Days",
+      "description": "See how a project timeline date calculation counts both endpoints, why a finish-to-start handover is the next day, and how a reschedule moves later tasks, with a worked 4–6 January 2027 example.",
+      "index": true,
+      "canonical": "/new-page/",
+      "navLabel": "Timeline Date Calculation",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/new-page/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
       "path": "/cookies/",
       "contentKey": "cookies",
       "title": "Project Timeline Generator Cookie Policy",
@@ -1133,6 +1161,10 @@
         {
           "label": "Finish-to-Start Guide",
           "href": "/finish-to-start-dependencies/"
+        },
+        {
+          "label": "Date Calculation Guide",
+          "href": "/new-page/"
         }
       ]
     },
