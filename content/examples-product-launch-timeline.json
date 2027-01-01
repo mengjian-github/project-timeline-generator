@@ -1,0 +1,155 @@
+{
+  "title": "Product Launch Timeline: Free Example and Guide",
+  "description": "Load an editable product launch timeline sample, set owners, progress, milestones and finish-to-start dates, then export CSV, PDF or PNG for review.",
+  "h1": "Product Launch Timeline: Free Example and Step-by-Step Guide",
+  "heroText": "A product launch timeline turns a list of tasks and dates into a chart a reviewer can read in one pass. Work through the editable sample on the home page, check the date arithmetic, link the handoffs, then export the finished chart.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Load the product launch sample",
+      "href": "/#gantt-tool"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample-tasks",
+      "title": "Open the sample and read its task rows",
+      "body": "Every product launch timeline starts as a list of rows: a task name, a start date, an end date, an owner and a progress figure. The home page carries an editor, and a button above it loads the product launch sample so you are editing real values rather than an empty grid. Nothing you type leaves your browser, and there is no sign-up between you and the first edit.\n\nOnce the sample is loaded, work down the rows and replace each placeholder owner with the person who actually answers for that piece of work. Progress is a plain percentage you set by hand, so the sample starts at values you can raise as the weeks pass rather than at an invented schedule. Dates are entered as ordinary calendar dates; the tool converts them into bar positions on the timeline underneath.\n\nBefore you change anything, read the chart as a reviewer would. Each bar should be long enough to hold its label and short enough that the gap between two bars is visible. If two rows look identical in length, the sample is telling you those two tasks run for the same number of calendar days, which is usually a sign one of them needs a firmer end date.",
+      "items": [
+        {
+          "title": "What the sample gives you",
+          "body": "A loadable set of task rows with names, dates, owners, progress percentages and milestone flags already filled, so the chart is legible the moment it appears."
+        },
+        {
+          "title": "Editing dates",
+          "body": "Change a start or end date on any row and the bar redraws at the new position. The timeline scale shows the month grid behind it so you can see whether a task crosses a month boundary."
+        },
+        {
+          "title": "Task owners",
+          "body": "Owner is a free-text label, not an account. Write the name or role that appears in your review deck, because the exported file carries exactly what you typed."
+        },
+        {
+          "title": "Task progress",
+          "body": "Progress is a number you maintain yourself. It changes the fill shown on the bar, and it does not move any date on its own."
+        },
+        {
+          "title": "Timeline scale",
+          "body": "Switch between day, week and month views depending on how long the plan runs. A short launch reads better in day view; a quarter-long campaign needs month view to fit."
+        }
+      ]
+    },
+    {
+      "id": "count-calendar-days",
+      "title": "Count durations in calendar days, inclusively",
+      "body": "Durations here are not business days and not a subtraction of two date numbers. Both endpoints count. A row that runs from 4 January through 6 January spans three inclusive days: the 4th, the 5th and the 6th. Write it down as 6 − 4 + 1 = 3, and the rule is visible. A single-day task has the same start and end date, and it is one day long, not zero.\n\nThe addition of one is the part people drop. Subtracting start from end tells you how many days lie between the two dates, which is not how long the work takes. If a task begins on the first of the month and ends on the last, the inclusive count is the full month, which is what a reviewer expects to see on the bar. Getting this wrong on a product launch timeline is not cosmetic: a task that is one day short quietly eats the handoff day for whatever follows it.\n\nBecause dates are read as local calendar days, a bar that crosses a clock change still occupies the same number of days a person would circle on a paper calendar. Crossing a new year is the same arithmetic. A task from 30 December through 2 January is four inclusive days.\n\nOne more check before you build rows: the end date must not fall before the start date. The editor refuses that range rather than drawing an inverted bar, so keep the correction in the row you are editing instead of working around it.",
+      "items": [
+        {
+          "title": "Same day",
+          "body": "Start and end identical: one inclusive day. This is the correct shape for a milestone row, described below."
+        },
+        {
+          "title": "Across a month boundary",
+          "body": "28 January through 3 February is seven inclusive days. Count both the January days and the February days; no part of the bar is missing."
+        },
+        {
+          "title": "Across a year boundary",
+          "body": "The rule does not change when the year changes. Count every calendar day named by the range in order."
+        },
+        {
+          "title": "Reversed dates",
+          "body": "An end date earlier than the start date is rejected at the row. Fix the date you typed rather than moving the task somewhere else."
+        }
+      ]
+    },
+    {
+      "id": "milestones-and-dependencies",
+      "title": "Milestones and finish-to-start links",
+      "body": "A milestone marks a date rather than a stretch of work. Make the launch milestone and the sign-off milestone single-day rows, with the start date equal to the end date. Each then lands on exactly one date on the axis, and nobody has to guess which end of a bar the marker means. If you give a milestone a range, you turn a decision point into a task and the review meeting cannot tell when the gate actually closes. If you need the finer rules on handoffs, the finish-to-start dependency guide covers how the successor's start date is derived.\n\nDependent tasks link finish-to-start: the successor begins on the calendar day after its predecessor ends. If the predecessor covers 12 through 15 May, the successor can start on 16 May, not 15 May. That single day of separation is deliberate, so a reviewer never sees two bars touching and wonders which finished first. Move a predecessor and the dependent rows follow in the same direction.\n\nThe editor blocks dependency cycles. If the links you draw would make a task ultimately depend on itself, the change is refused rather than saved as a plan that can never start. That keeps a product launch timeline internally consistent when it goes out for review.\n\nKeep the chain readable. A row that waits on more than one predecessor can inherit whichever end date falls latest, which is correct but hard to see on a chart. Where it matters for the launch date, say the dependency out loud in the review rather than expecting the bar to carry it.",
+      "items": [
+        {
+          "title": "Launch milestone",
+          "body": "A one-day row whose start and end dates match the day you intend to launch. It sits at the end of the chain, so moving it earlier will expose any predecessor that no longer fits."
+        },
+        {
+          "title": "Sign-off milestone",
+          "body": "Another one-day row, placed where the reviewer's approval is due. Give it its own row rather than folding it into the build task, so the date is visible on its own."
+        },
+        {
+          "title": "Finish-to-start links",
+          "body": "Connect a task to the one it waits for. The successor's earliest start is the day after the predecessor's end date, counted as a calendar day."
+        },
+        {
+          "title": "Cycle protection",
+          "body": "A link that routes back to a task already upstream of it is blocked at the point of adding. Resolve the chain instead of duplicating rows."
+        },
+        {
+          "title": "Handoffs worth linking",
+          "body": "Copy approval before design freeze, design freeze before build, build before sign-off. Each of these is a true wait, not an overlap."
+        }
+      ]
+    },
+    {
+      "id": "customize-and-export",
+      "title": "Customize, then export the chart for review",
+      "body": "Customizing is editing the rows, the owner labels and the progress figures until the chart reads the way the launch deserves. Raise progress as work completes, tighten end dates as estimates firm up, and re-check each bar length against the inclusive-day rule before you commit to it. Add or remove rows as the plan sheds tasks; a product launch timeline that still shows dropped work undermines the dates above it.\n\nWhen the chart is settled, export it directly from the editor. Choose CSV when the reviewer wants the rows in a spreadsheet, PDF when the page is going into a printed pack or a shared document, or PNG when the image itself is the deliverable. The exported file reflects the chart as it stands at that moment, including the dependency links and the milestones, so a file downloaded before a late edit will not describe the edited plan.\n\nIn the CSV, the Milestone column records which rows are single-day markers rather than multi-day tasks. Use it to filter the sheet: a reviewer reading only the milestone rows sees the gate dates, and the full list still carries the rest. Keep that column intact when you hand the file on, because it is the only place the distinction is stored.\n\nRead the export back before it leaves your hands. Open the CSV and confirm the dates match the chart, and check that a single-day row really shows one value of the marker rather than a range spread over several dates. That read-back is quick and catches a stray edit.",
+      "items": [
+        {
+          "title": "CSV export",
+          "body": "Rows as data, ready for a spreadsheet or a tracker. The Milestone column marks the single-day rows so they can be filtered on their own."
+        },
+        {
+          "title": "PDF export",
+          "body": "A printable rendering of the chart for a review pack. Milestone and dependency information travel with it, so the printed page tells the same story as the screen."
+        },
+        {
+          "title": "PNG export",
+          "body": "A clean image of the whole chart with no watermark. Use it where the timeline is a figure inside a deck or a report rather than a document of its own."
+        },
+        {
+          "title": "Matching the current chart",
+          "body": "The export reflects the chart exactly as it is when you click. Re-export after any late edit rather than trusting a file downloaded earlier."
+        },
+        {
+          "title": "Read-back check",
+          "body": "Compare the exported dates and owner labels against the editor before sending. Anything that disagrees points to an edit made after the earlier download."
+        }
+      ]
+    },
+    {
+      "id": "date-arithmetic-troubleshooting",
+      "title": "When launch dates do not add up",
+      "body": "The arithmetic is easy to distrust the first time a product launch timeline crosses a leap year. Walk the public test cases against your own chart before you send it anywhere.\n\n**Leap day, same year.** A row that starts 28 February 2028 and ends 1 March 2028 counts as 3 days: 28, 29 and 1. If the editor shows 2, one endpoint was typed into the wrong field, usually the end date landing in the start box.\n\n**Same day, twice.** A start and end on the same calendar date is 1 day, not 0. If a row shows a longer span than you intended, check for a stray year such as 2027 where 2028 belongs.\n\n**End before start.** The editor rejects a reversed range rather than quietly swapping the dates. That error is deliberate: a silent swap hides which of the two figures was the typo.\n\n**Across new year and daylight saving.** Days are counted on your local calendar, so a row from 30 December to 2 January is 4 days and a row that crosses a spring time change keeps the same count. Neither a year boundary nor a clock change adds or removes a day.\n\n**Durations are not working days.** Weekends are counted like any other date. If your review depends on business days, keep the task rows on calendar days here and note the working-day version in your own meeting notes rather than shortening the row to fit.\n\nThe counts on this page come from the editor's own date tests, not from an estimate, so if a row of yours disagrees with an example above, the row is the thing to re-check first."
+    },
+    {
+      "id": "dependencies-and-exports-limits",
+      "title": "Dependency and export limits to plan around",
+      "body": "A few limits keep the dates honest when the plan changes late. Know them before the review, not during it.\n\n**Chained handoffs push the whole tail.** Link the design sign-off to the build start finish-to-start, and build start to the launch milestone, and a slip on the sign-off cascades forward. When the chain is long, change the first link, read the preview of what moves, then apply it — rather than editing each successor by hand and losing one. The preview is the check; the finish-to-start dependencies guide explains how the cascade is worked out.\n\n**Cycles are refused outright.** Any attempt to make a task depend on something that depends, directly or through other rows, on that task is blocked. In a product launch timeline that pattern is almost always accidental — the pre-launch checklist linked back to the launch milestone, for example. Break the link that closes the loop and re-add the direction you meant.\n\n**Older exports are stale by design.** The moment you edit a date, an owner or a progress figure, any file you downloaded earlier no longer matches the chart. Download again after the last edit for the file the review actually sees.\n\n**Exports are copies, not backups.** CSV carries the rows and milestone flags, PDF is for printing and PNG is the whole chart as one image. None of them reopens as an editable chart, so keep editing in the browser tab that holds the draft.\n\n**One plan, one device.** The draft stays in your browser, so a file exported on one machine will not appear in the editor on another. Bring the exported PDF or PNG to the review instead."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should a product launch timeline count weekends?",
+      "answer": "Not here. Durations on this chart are inclusive calendar days, so a task running Friday through Monday counts four days, including the weekend. That is the reading a reviewer expects from the bars, and it keeps the arithmetic the same across a month or a year boundary."
+    },
+    {
+      "question": "What should the sign-off milestone date be relative to the launch date?",
+      "answer": "Whichever day the approval is genuinely due, entered as a one-day row so it lands on a single date. Place it before the launch milestone when launch depends on sign-off, and link the two finish-to-start so the launch moves if sign-off slips. The finish-to-start dependency guide sets out that rule in more detail."
+    },
+    {
+      "question": "Why does a dependent task start the day after its predecessor ends rather than the same day?",
+      "answer": "The day after is the boundary: work on the successor begins once the predecessor is complete, and the two bars no longer touch. That makes the order readable on the chart and prevents a reviewer from assuming overlap where none was intended. Moving the predecessor moves the successor with it."
+    },
+    {
+      "question": "Is a file exported before my last edit still usable?",
+      "answer": "Not as a description of the current plan. Each export is a snapshot of the chart at the moment you download it, so if you change a date, an owner or a progress figure afterwards, export again. The file and the chart are meant to agree."
+    },
+    {
+      "question": "Is the timeline stored anywhere if I close the tab?",
+      "answer": "Your work stays in the browser you used. Nothing is uploaded and there is no account to sign into, so a different browser or device will not see the same chart. Export the file you need before you leave."
+    }
+  ]
+}

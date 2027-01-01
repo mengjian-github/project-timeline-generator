@@ -208,14 +208,29 @@
       "copyContractRef": "copy:b4c93067a61442c92b679b41d03a9fb2e484d7335084a2752b2dd8f03c4474c3",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/examples/product-launch-timeline/",
+      "contentKey": "examples-product-launch-timeline",
+      "role": "guide",
+      "title": "Product Launch Timeline: Free Example and Guide",
+      "description": "Load an editable product launch timeline sample, set owners, progress, milestones and finish-to-start dates, then export CSV, PDF or PNG for review.",
+      "index": true,
+      "navLabel": "Product Launch Timeline",
+      "lastModified": "2027-01-01",
+      "canonical": "/examples/product-launch-timeline/"
     }
   ],
   "nav": [
     {
-      "label": "Timeline Generator",
-      "href": "/"
+     "label": "Timeline Generator",
+     "href": "/"
+    },
+    {
+     "label": "Product Launch Timeline",
+     "href": "/examples/product-launch-timeline/"
     }
-  ],
+   ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -1163,9 +1178,13 @@
           "href": "/finish-to-start-dependencies/"
         },
         {
-          "label": "Date Calculation Guide",
-          "href": "/new-page/"
-        }
+     "label": "Date Calculation Guide",
+     "href": "/new-page/"
+    },
+    {
+     "label": "Product Launch Timeline",
+     "href": "/examples/product-launch-timeline/"
+    }
       ]
     },
     {

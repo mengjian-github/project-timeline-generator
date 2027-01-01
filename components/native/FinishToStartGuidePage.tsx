@@ -87,6 +87,13 @@ export default function FinishToStartGuidePage({ content, config }: NativeRouteP
                 </div>
               </section>
             ) : null}
+
+            <div className="pt-prose">
+              <p>
+                For a worked chart with dates, owners and progress, use the{" "}
+                <a href="/examples/product-launch-timeline/">product launch timeline example and guide</a>.
+              </p>
+            </div>
           </div>
         </div>
       </main>
