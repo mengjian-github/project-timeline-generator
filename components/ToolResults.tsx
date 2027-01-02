@@ -158,3 +158,44 @@ export function ReviewInvitation({ delivery, label, children }: {
     <summary style={{cursor:"pointer"}}>{label}</summary>{children}
   </details>;
 }
+
+// Bridges a synchronous native tool into the funnel's state machine: a real
+// interaction (add, sample, remove, clear, undo) briefly puts the tool's
+// data-state through "working" so the SiteEvents watcher reports a paired
+// task_start/task_complete (or task_error). Nothing reports on mount or load,
+// and the tool's own rendering always decides the final state.
+export function ToolRunTracker({ root }: { root: string }) {
+  useEffect(() => {
+    const found = document.querySelector(root);
+    if (!found) return;
+    const el: Element = found;
+    const TARGET = 'button[data-primary], button[data-tool-action^="try-"], button[data-tool-action="remove-task"], button[data-tool-action="clear-timeline"], button[data-tool-action="undo-timeline"]';
+    let timers: number[] = [];
+    const settle = (previous: string) => {
+      if (el.getAttribute("data-state") !== "working") return;
+      const failed = el.querySelector(".pt-error[role='alert']");
+      const produced = el.querySelector(".pt-workbench");
+      el.setAttribute("data-state", failed ? "error" : produced ? "success" : previous);
+    };
+    function onCapture(event: Event) {
+      const target = event.target as Element | null;
+      const button = target?.closest?.(TARGET);
+      if (!button || !el.contains(button)) return;
+      if (button.getAttribute("aria-disabled") === "true") return;
+      if (el.getAttribute("data-state") === "working") return;
+      const previous = el.getAttribute("data-state") ?? "idle";
+      el.setAttribute("data-state", "working");
+      timers.forEach((t) => window.clearTimeout(t));
+      // React commits the tool's real state before these run; the second
+      // pass is idempotent and only restores a terminal state when the
+      // tool's own render left "working" in place (e.g. no state change).
+      timers = [window.setTimeout(() => settle(previous), 0), window.setTimeout(() => settle(previous), 80)];
+    }
+    el.addEventListener("click", onCapture, true);
+    return () => {
+      el.removeEventListener("click", onCapture, true);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, [root]);
+  return null;
+}
