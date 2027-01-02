@@ -72,7 +72,7 @@
       "items": [
         {
           "title": "Launch milestone",
-          "body": "A one-day row whose start and end dates match the day you intend to launch. It sits at the end of the chain, so moving it earlier will expose any predecessor that no longer fits."
+          "body": "A one-day row whose start and end dates match the day you intend to launch. It sits at the end of the chain, so moving it earlier will expose any predecessor that no longer fits. For a broader plan shape, the project roadmap example guide shows phases and milestones on a longer horizon."
         },
         {
           "title": "Sign-off milestone",
