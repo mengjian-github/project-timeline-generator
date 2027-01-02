@@ -1,0 +1,151 @@
+{
+  "title": "Project Roadmap Example: Phases, Milestones and Dates",
+  "description": "A real project roadmap example with phases, milestone dates and owners, the difference between a roadmap and a timeline, and steps to rebuild it in the free browser timeline tool.",
+  "h1": "Project Roadmap Example: Phases, Milestones and Owners",
+  "heroText": "A project roadmap example is the fastest way to see what a roadmap should contain: a handful of phases, the milestones that gate them, and a named owner for each. Below is a complete, reproducible roadmap for a six-month product build, the difference between a roadmap and a project timeline, and the exact steps to rebuild it in the [project timeline generator](/) on the home page. Every section ends with an invitation to generate your own timeline in the tool.",
+  "ctas": [
+    {
+      "label": "Open the timeline tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the product launch example",
+      "href": "/examples/product-launch-timeline/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "roadmap-vs-timeline",
+      "title": "Roadmap vs timeline: what each one answers",
+      "body": "A roadmap and a timeline describe the same plan at two altitudes. A roadmap answers why and in what order: it groups work into phases, names the milestones that close each phase, and assigns an owner who answers for the outcome. A timeline answers exactly when: it lays those same items on calendar dates, one bar per task, so anyone can read a start and an end. A good project roadmap example therefore converts cleanly into a timeline, because the phases, milestones and owners already exist and only the dates need to be pinned.\n\nIn practice the roadmap is what you show leadership and the timeline is what the team works from. If your roadmap cannot be turned into a timeline, it usually means the phases are too vague — no owner, no deliverable, no end condition. If your timeline cannot be summarized back into a roadmap, it usually means the rows are too granular for anyone outside the team to read. Keeping the two connected is the whole point of the example below.\n\nWhen you are ready, turn your own roadmap into a dated timeline: open the [timeline tool on the home page](/), enter your phases as rows, and the chart builds itself as you type.",
+      "items": [
+        {
+          "title": "Roadmap",
+          "body": "Phases in order, each with an owner and a milestone that says the phase is done. Read by leadership; changes quarterly, not daily."
+        },
+        {
+          "title": "Timeline",
+          "body": "The same work on calendar dates, one inclusive bar per task, with dependencies showing what waits on what. Read by the team; changes weekly."
+        },
+        {
+          "title": "The link between them",
+          "body": "Every roadmap phase becomes one or more timeline rows; every milestone becomes a single-day row on its closing date."
+        }
+      ]
+    },
+    {
+      "id": "roadmap-example",
+      "title": "A real project roadmap example: Northstar app, January to June 2027",
+      "body": "Here is a project roadmap example you can copy outright. It plans a six-month build of a mobile booking app for a five-person team, with three monthly phases, three milestones and a named owner per phase. All dates are inclusive calendar days, exactly the way the timeline tool counts them.\n\nPhase 1 — Discovery and design, 4 January to 5 February 2027, owner Maya (product lead). The team interviews eight customers, writes the booking flow, and produces clickable wireframes for every screen. It closes with the design sign-off milestone on Friday 5 February 2027.\n\nPhase 2 — Build and internal beta, 8 February to 30 April 2027, owner Daniel (engineering lead). Development runs in two-week increments, the booking engine is feature-complete by 26 March, and the phase closes with the beta release milestone on Friday 30 April 2027.\n\nPhase 3 — Pilot and launch, 3 May to 25 June 2027, owner Priya (growth lead). Ten pilot customers book real appointments, feedback turns into fixes, and the phase closes with the public launch milestone on Friday 25 June 2027. Tom (support lead) writes the help center during this phase so launch day lands with documentation already live.\n\nNotice the shape: three phases, three gates, four named people, and every date is a real calendar date rather than a week number. That is what makes this project roadmap example reproducible — you can rename the phases, keep the structure, and enter it straight into the [timeline generator](/) to see it drawn.\n\nUse this example as your template: open the timeline tool on the home page, replace the Northstar rows with your own phases and milestones, and generate your timeline in minutes.",
+      "items": [
+        {
+          "title": "Discovery and design: 4 Jan – 5 Feb 2027, Maya",
+          "body": "Customer interviews, booking-flow spec and clickable wireframes. Closes at the design sign-off milestone on 5 February."
+        },
+        {
+          "title": "Build and internal beta: 8 Feb – 30 Apr 2027, Daniel",
+          "body": "Two-week increments, booking engine feature-complete 26 March. Closes at the beta release milestone on 30 April."
+        },
+        {
+          "title": "Pilot and launch: 3 May – 25 Jun 2027, Priya",
+          "body": "Ten pilot customers, feedback fixes, help center written by Tom. Closes at the public launch milestone on 25 June."
+        },
+        {
+          "title": "Why owners matter",
+          "body": "A phase without an owner has nobody to ask when a date moves. Write the person's name, not a team name, so the exported chart stays answerable."
+        }
+      ]
+    },
+    {
+      "id": "milestones-and-dependencies",
+      "title": "Milestones and finish-to-start dependencies in the example",
+      "body": "The three milestones in this roadmap — design sign-off, beta release and public launch — are single-day rows: start date equals end date, so each lands on exactly one date on the axis. Design sign-off on 5 February 2027 is the gate phase 2 waits for; beta release on 30 April 2027 is the gate phase 3 waits for.\n\nThe phases connect finish-to-start: the successor begins the calendar day after its predecessor ends. Discovery ends Friday 5 February, so the build phase starts Monday 8 February — the tool releases a successor on the next calendar day, and here that next day is a weekend, which calendar-day counting includes like any other date. The same rule links beta release on 30 April to the pilot phase starting 3 May. If the design sign-off slips a week, the build start moves with it, and every downstream date follows in one edit rather than seven. For the full handoff rules, the [finish-to-start dependency guide](/finish-to-start-dependencies/) walks through the arithmetic with worked dates.\n\nRecreate these gates in your own plan: open the timeline tool, make each milestone a one-day row, and link each phase to the milestone before it with a finish-to-start dependency.",
+      "items": [
+        {
+          "title": "Milestones are one day",
+          "body": "Start and end identical, so the amber marker sits on a single date and a reviewer never guesses which end of a bar the gate means."
+        },
+        {
+          "title": "Phases link finish-to-start",
+          "body": "A successor starts the day after its predecessor ends: 5 February releases 8 February; 30 April releases 3 May."
+        },
+        {
+          "title": "One slip moves the chain",
+          "body": "Move the design sign-off milestone later and the build phase, beta release and pilot all follow, keeping the roadmap internally consistent."
+        }
+      ]
+    },
+    {
+      "id": "build-in-the-tool",
+      "title": "Rebuild this roadmap in the timeline tool, step by step",
+      "body": "Everything on this page can be rebuilt in the [timeline generator on the home page](/) in about five minutes. The tool runs entirely in your browser, needs no sign-up, and exports the finished chart as PNG, PDF or CSV. Follow these steps with your own roadmap — or type the Northstar example above verbatim to see the shape first.\n\nOnce the steps are done, you have a dated project timeline generated from your roadmap, and every later edit — a slipped milestone, a new phase — is one cell change away.",
+      "steps": [
+        {
+          "title": "Enter each phase as a monthly row",
+          "body": "One row per phase: the phase name in Task, the owner in Owner, and the phase's first and last dates as Start and End. Discovery is 2027-01-04 to 2027-02-05; build is 2027-02-08 to 2027-04-30; pilot is 2027-05-03 to 2027-06-25. Switch the scale to Month so all three fit on one screen."
+        },
+        {
+          "title": "Add each milestone as a one-day row",
+          "body": "Design sign-off 2027-02-05, beta release 2027-04-30, public launch 2027-06-25 — each with start equal to end and Milestone set to Yes. The chart draws each as a single diamond on its date."
+        },
+        {
+          "title": "Link phases finish-to-start",
+          "body": "In the Depends-on field of the build row, enter the design sign-off row's name; in the pilot row, enter beta release. The tool sets each successor's start to the day after its predecessor's end and refuses any link that would close a loop."
+        },
+        {
+          "title": "Set progress and check the chart",
+          "body": "Enter a Progress percentage for work already underway — the fill updates without moving any date. Read the bars once end to end and confirm every milestone diamond sits at a phase boundary."
+        },
+        {
+          "title": "Export the chart",
+          "body": "Download PNG for a deck figure, PDF for a printed pack, or CSV when the rows belong in a spreadsheet. The export reflects the chart exactly as it stands, milestones and dependencies included."
+        }
+      ]
+    },
+    {
+      "id": "adapting-the-example",
+      "title": "Adapting this roadmap example to your project",
+      "body": "Keep the structure, replace the specifics. Three monthly phases with a milestone at each boundary fits most projects under a year; for a longer program, split each quarter into a phase and keep milestones to one per phase so the chart stays readable at month scale. Owners stay personal names even when teams grow, because a chart that says \"the platform team\" cannot be chased.\n\nA few checks before you present it. Every phase has an owner and a closing milestone; every milestone is a one-day row; every link runs finish-to-start in one direction with no loops; and every duration counts both endpoints — 4 January to 5 February is 33 inclusive days, not 32. If a date disagrees with the bar, re-check the row before the review, not during it.\n\nAdapt it now: open the timeline tool on the home page, swap in your phase names, dates and owners, and generate your own project timeline in the browser — nothing is uploaded and no account is needed.",
+      "items": [
+        {
+          "title": "Three phases per quarter",
+          "body": "A workable rhythm for most teams: one discovery phase, one build phase, one delivery phase, each closed by a milestone."
+        },
+        {
+          "title": "One milestone per phase",
+          "body": "More gates make the chart noisy; fewer hide the real decision points. One per phase keeps both leadership and the team honest."
+        },
+        {
+          "title": "Inclusive day counts",
+          "body": "Both endpoints count: 2027-01-04 through 2027-02-05 is 33 days. The tool computes this for every row, so trust the label on the bar."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between a project roadmap and a project timeline?",
+      "answer": "A roadmap groups work into phases with owners and milestones; a timeline places those same items on calendar dates. The roadmap answers order and accountability, the timeline answers exactly when. This page's project roadmap example converts directly into a timeline in the tool."
+    },
+    {
+      "question": "How long should a roadmap phase be?",
+      "answer": "In the example above each phase is roughly a month, which reads well at month scale and gives leadership a steady review rhythm. Shorter phases fragment the chart; phases much longer than a quarter hide slippage until it is expensive."
+    },
+    {
+      "question": "Do milestones need durations?",
+      "answer": "No. Enter each milestone as a one-day row with the start date equal to the end date, and the tool draws it as a single marker on that date. Design sign-off on 5 February 2027 is one day, not a range."
+    },
+    {
+      "question": "Is my roadmap stored anywhere when I build it in the tool?",
+      "answer": "No. Everything runs in your browser: tasks, owners and dates are never uploaded, and a draft is kept in local storage on your device until you clear it. Export PNG, PDF or CSV when you need a file to share."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Project Roadmap Example: Phases, Milestones and Dates",
+    "url": "https://projecttimelinegenerator.com/examples/project-roadmap/",
+    "inLanguage": "en"
+  }
+}
