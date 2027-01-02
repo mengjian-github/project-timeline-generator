@@ -11,6 +11,7 @@ import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import FinishToStartGuidePage from "./FinishToStartGuidePage";
 import ProductLaunchTimelinePage from "./ProductLaunchTimelinePage";
+import ProjectRoadmapExamplePage from "./ProjectRoadmapExamplePage";
 import TimelineDateCalculationPage from "./TimelineDateCalculationPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/finish-to-start-dependencies/": FinishToStartGuidePage,
   "/examples/product-launch-timeline/": ProductLaunchTimelinePage,
+  "/examples/project-roadmap/": ProjectRoadmapExamplePage,
   "/new-page/": TimelineDateCalculationPage,
 };
 
