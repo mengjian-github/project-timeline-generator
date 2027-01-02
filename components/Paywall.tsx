@@ -401,6 +401,42 @@ export function LimitCard({ offer: source, title, limit, freeLabel, paidLabel, u
   );
 }
 
+// ---- FeedbackInvite ----
+
+// A conversion moment the owner asked for by name (2026-12): after the tool's
+// own data-state enters "success", invite feedback only. It never asks for a
+// review, a rating or a testimonial, and it renders nothing on load, while the
+// tool is idle or working, or after an error.
+export type FeedbackInviteProps = {
+  /** The tool state that counts as success ("success"). */
+  successState?: string;
+  /** The invitation line: feedback only, never a review or a rating. */
+  label: string;
+  /** Where feedback goes ("/contact/"). */
+  href: string;
+  /** The link's words ("Send feedback"). */
+  linkLabel: string;
+};
+
+export function FeedbackInvite({ successState = "success", label, href, linkLabel }: FeedbackInviteProps) {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    const selector = `[data-state="${successState}"]`;
+    if (document.querySelector(selector)) { setDone(true); return; }
+    const observer = new MutationObserver(() => {
+      if (document.querySelector(selector)) { observer.disconnect(); setDone(true); }
+    });
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-state"] });
+    return () => observer.disconnect();
+  }, [successState]);
+  if (!done) return null;
+  return (
+    <p role="status" data-shipsite-feedback-invite="" style={look.aside}>
+      {label} <a href={href} style={look.link}>{linkLabel}</a>
+    </p>
+  );
+}
+
 // ---- BottomSheet ----
 
 const SHEET_KEY = "shipsite_sheet:";

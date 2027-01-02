@@ -301,6 +301,49 @@
       }
     },
     {
+      "id": "plan-value",
+      "title": "What the plan gives you",
+      "body": "The editor on this page solves one job: it turns a list of tasks with owners, dates, progress and dependencies into a Gantt chart you can edit in place and export as PNG, PDF or CSV. It fits a single planner or a small team that needs a schedule a reviewer can read in one pass — not a shared workspace. One plan lives in one browser, with no account and nothing to sync.\n\nThe free tier costs nothing: there is no sign-up, no counter and no limit on how many charts you make, and every export is a full export. See the result before you plan around it: [load the product launch sample](/#gantt-tool) in the editor above and edit any row. The table below records what the shipped samples produced when we loaded them, checked in December 2026 — the same rows the editor draws.",
+      "table": {
+        "caption": "What the shipped samples produced when we loaded them",
+        "columns": [
+          "Sample",
+          "Rows",
+          "Milestones",
+          "Observed dates and progress"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Product launch",
+              "7",
+              "1",
+              "Kickoff & scope through Launch. The QA pass row started two days before its Build beta predecessor ended; resolve that overlap if QA needs a finished build."
+            ],
+            "status": "working",
+            "recordKey": "product-launch-sample",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "/"
+          },
+          {
+            "cells": [
+              "Roadmap",
+              "5",
+              "1",
+              "January 1 to February 4, 2027. The four ordinary rows showed 80%, 45%, 20% and 0%, a 36% summary average, and the Public release milestone on February 4."
+            ],
+            "status": "working",
+            "recordKey": "roadmap-sample",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-29",
+            "sourceUrl": "/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
       "id": "troubleshooting",
       "title": "When something is refused",
       "body": "If the schedule looks wrong, start with the affected row, then check its neighbours and the exported dates.",
@@ -354,28 +397,8 @@
   ],
   "faq": [
     {
-      "question": "Do I need to install anything?",
-      "answer": "No. The project timeline generator runs in a current desktop or mobile browser, and there is nothing to download or update. Open the page and the editor is there."
-    },
-    {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The chart is laid out for a narrow screen, and dates can be set by touch as well as from the keyboard. A long plan is easier to read on a laptop, but the edits all work on a phone."
-    },
-    {
-      "question": "What happens to my plan if I close the tab?",
-      "answer": "Save a copy before you close the tab. Reloading the page cleared our test plan. Choose Export PDF for a picture of the chart or Export CSV for the task names, dates and dependencies. If you need both, download both files while the plan is open. The editor cannot reopen a CSV as an editable chart."
-    },
-    {
-      "question": "Is there a limit on how many charts I can make?",
-      "answer": "No. Nothing is rationed: there is no counter and no sign-up step, so draw as many plans as you need and export each one."
-    },
-    {
-      "question": "What if a date or a dependency looks wrong?",
-      "answer": "Send the dates you entered and the result you expected through the [contact page](/contact/). The rule behind the result is checked against the boundary cases listed on this page."
-    },
-    {
-      "question": "Can I use the exported chart in a client report?",
-      "answer": "Export PDF gives you a chart for a report. Use the CSV alongside it when the reader needs the exact milestone date or the predecessor names. The [terms of use](/terms/) cover the site itself."
+      "question": "What does the free tier cost, and is there anything to cancel?",
+      "answer": "The free tier costs nothing, so there is no charge to cancel and no payment of yours to refund for using the tool. If a paid checkout is offered anywhere on the site, its price and any follow-on terms are stated beside the button before you pay."
     }
   ],
   "schema": {
@@ -413,50 +436,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do I need to install anything?",
+            "name": "What does the free tier cost, and is there anything to cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The project timeline generator runs in a current desktop or mobile browser, and there is nothing to download or update. Open the page and the editor is there."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it work on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The chart is laid out for a narrow screen, and dates can be set by touch as well as from the keyboard. A long plan is easier to read on a laptop, but the edits all work on a phone."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What happens to my plan if I close the tab?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Nothing is stored on a server, so nothing can be fetched back later. Keep the exported PNG or CSV if you need the plan again."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is there a limit on how many charts I can make?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Nothing is rationed: there is no counter and no sign-up step, so draw as many plans as you need and export each one."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if a date or a dependency looks wrong?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Send the dates you entered and the result you expected through the contact page. The rule behind the result is checked against the boundary cases listed on this page."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use the exported chart in a client report?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The PNG, the PDF and the CSV are yours to put in a slide, a status report or a spreadsheet. The terms of use cover the site itself."
+              "text": "The free tier costs nothing, so there is no charge to cancel and no payment of yours to refund for using the tool. If a paid checkout is offered anywhere on the site, its price and any follow-on terms are stated beside the button before you pay."
             }
           }
         ]
