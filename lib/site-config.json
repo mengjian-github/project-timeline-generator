@@ -219,6 +219,17 @@
       "navLabel": "Product Launch Timeline",
       "lastModified": "2027-01-01",
       "canonical": "/examples/product-launch-timeline/"
+    },
+    {
+      "path": "/examples/project-roadmap/",
+      "contentKey": "examples-project-roadmap",
+      "role": "guide",
+      "title": "Project Roadmap Example: Phases, Milestones and Dates",
+      "description": "A real project roadmap example with phases, milestone dates and owners, the difference between a roadmap and a timeline, and steps to rebuild it in the free browser timeline tool.",
+      "index": true,
+      "navLabel": "Project Roadmap Example",
+      "lastModified": "2027-01-02",
+      "canonical": "/examples/project-roadmap/"
     }
   ],
   "nav": [
@@ -1184,6 +1195,10 @@
     {
      "label": "Product Launch Timeline",
      "href": "/examples/product-launch-timeline/"
+    },
+    {
+     "label": "Project Roadmap Example",
+     "href": "/examples/project-roadmap/"
     }
       ]
     },
