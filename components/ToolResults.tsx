@@ -166,8 +166,9 @@ export function ReviewInvitation({ delivery, label, children }: {
 // and the tool's own rendering always decides the final state.
 export function ToolRunTracker({ root }: { root: string }) {
   useEffect(() => {
-    const el = document.querySelector(root);
-    if (!el) return;
+    const found = document.querySelector(root);
+    if (!found) return;
+    const el: Element = found;
     const TARGET = 'button[data-primary], button[data-tool-action^="try-"], button[data-tool-action="remove-task"], button[data-tool-action="clear-timeline"], button[data-tool-action="undo-timeline"]';
     let timers: number[] = [];
     const settle = (previous: string) => {
