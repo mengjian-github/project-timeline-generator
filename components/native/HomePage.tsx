@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { SectionExtra } from "@/components/native/SectionBody";
 import { inline } from "@/components/Layout";
 import { GanttEditor } from "@/components/native/GanttEditor";
+import { ToolRunTracker } from "@/components/ToolResults";
 
 export default function HomePage(props: {
   content?: unknown;
@@ -26,6 +27,7 @@ export default function HomePage(props: {
           <div className="pt-hero-inner">
             <h1 id="page-title" className="pt-h1">{c.h1}</h1>
             <GanttEditor strings={strings} lang="en" />
+            <ToolRunTracker root='[data-tool="gantt-timeline-editor"]' />
           </div>
         </section>
 
